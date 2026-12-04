@@ -4,21 +4,21 @@ PRODID:-//OTM//Radar Tributario//PT-BR
 CALSCALE:GREGORIAN
 X-WR-CALNAME:Radar Tributário
 BEGIN:VEVENT
-UID:evento:8c649d3d6691fd6c28ca4862@vinimoser047.github.io
-DTSTAMP:20261204T133445Z
-DTSTART:20261204T130000Z
-STATUS:TENTATIVE
-SUMMARY:PL 5742/2026 · Sessão Deliberativa
-URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
- ar=legislativo%3Fitem%3Dagenda%253A85651%253A2%253A2650051
-END:VEVENT
-BEGIN:VEVENT
 UID:evento:d68702a73c74cbf6c1fb7957@vinimoser047.github.io
-DTSTAMP:20261204T133445Z
+DTSTAMP:20261204T163654Z
 DTSTART:20261209T120000Z
 STATUS:TENTATIVE
 SUMMARY:PL 783/2023 · Mesa Redonda
 URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
  ar=legislativo%3Fitem%3Dagenda%253A85629%253A1%253A2349786
+END:VEVENT
+BEGIN:VEVENT
+UID:evento:0fccc48b60c031d2bc0a2c53@vinimoser047.github.io
+DTSTAMP:20261204T163654Z
+DTSTART:20261209T130000Z
+STATUS:TENTATIVE
+SUMMARY:PL 2626/2025 · Reunião Deliberativa
+URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
+ ar=legislativo%3Fitem%3Dagenda%253A85654%253A9%253A2518124
 END:VEVENT
 END:VCALENDAR
