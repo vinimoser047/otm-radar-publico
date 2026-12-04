@@ -275,6 +275,11 @@ dialog{border-color:var(--line);border-radius:14px}
 .placar-deliberacao{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:12px 0;list-style:none}
 .placar-deliberacao li{padding:5px 10px;border:1px solid var(--line);border-radius:8px;font-weight:650}
 
+#busca-rapida{display:flex;min-width:0;gap:6px}
+#busca-rapida input,.link-ficha{font:inherit;min-width:0;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--white);color:var(--ink)}
+#busca-rapida input{width:clamp(140px,22vw,290px)}
+.link-ficha{width:100%;margin-bottom:12px}
+
 </style>
 
 
@@ -313,12 +318,16 @@ dialog{border-color:var(--line);border-radius:14px}
 <header class="topbar">
   <p id="edicao" role="status">Sem edição conectada</p>
   <div class="top-actions">
-    <a class="btn search-trigger" href="#visao-geral?busca=1">Buscar no Radar</a>
+    <form id="busca-rapida" role="search">
+      <input type="search" name="q" aria-label="Buscar no Radar" placeholder="Número, assunto ou setor" maxlength="120">
+      <button class="btn" type="submit">Buscar</button>
+    </form>
     <button class="btn" id="demo" hidden type="button" aria-pressed="false">Abrir demonstração</button>
   </div>
 </header>
 <main id="conteudo" tabindex="-1" class="content">
   <p id="aviso-edicao" class="notice" role="status" hidden></p>
+  <p id="aviso-ficha" class="notice" role="status" hidden></p>
   <p id="aviso-demo" class="notice demo" hidden><strong>Demonstração.</strong> Todos os registros, datas e contagens deste modo são fictícios.</p>
 
   <section id="visao-geral" class="page" aria-labelledby="titulo-visao-geral">
@@ -504,7 +513,9 @@ dialog{border-color:var(--line);border-radius:14px}
   </div>
 </template>
 <dialog id="ficha" aria-labelledby="titulo-ficha">
-  <div class="dialog-top"><p>Ficha do registro</p><button class="btn" type="button" id="imprimir-ficha">Imprimir ficha</button><button class="btn" type="button" id="fechar-ficha">Fechar</button></div>
+  <div class="dialog-top"><p>Ficha do registro</p><button class="btn" type="button" id="copiar-ficha">Copiar link</button><button class="btn" type="button" id="imprimir-ficha">Imprimir ficha</button><button class="btn" type="button" id="fechar-ficha">Fechar</button></div>
+  <p id="feedback-link" class="feedback" role="status" hidden></p>
+  <input id="link-ficha" class="link-ficha" type="url" aria-label="Endereço da ficha" readonly hidden>
   <div id="dados-ficha"><h2 id="titulo-ficha" tabindex="-1">Ficha</h2></div>
 </dialog>
 <noscript><p class="notice">Ative o JavaScript para navegar entre as áreas do Radar.</p></noscript>
@@ -1093,6 +1104,26 @@ function procurar(texto) {
     return texto.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("pt-BR");
 }
 
+function termosDeBusca(valor) {
+    return procurar(String(valor ?? ""))
+        .replace(/(?<=\d)\.(?=\d{3}(?!\d))/g, "")
+        .replace(/(\p{L})(?=\d)/gu, "$1 ")
+        .match(/[\p{L}\p{N}]+/gu) || [];
+}
+
+function relevanciaBusca(registro, termos) {
+    const titulo = termosDeBusca(registro.titulo);
+    const identificacao = [registro.orgao, registro.colegiado, registro.oficial, ...(registro.processos || [])];
+    const chave = [...titulo, ...termosDeBusca(identificacao.join(" "))];
+    const texto = [...chave, ...termosDeBusca([registro.resumo, registro.texto_tese, ...registro.temas].join(" "))];
+    const inclui = (palavras, termo) => palavras.some(palavra =>
+        /^\d+$/.test(termo) ? palavra === termo : palavra.startsWith(termo));
+    if (!termos.every(termo => inclui(texto, termo))) return 0;
+    if (titulo.join(" ") === termos.join(" ")) return 4;
+    if (termos.every(termo => inclui(chave, termo))) return 3;
+    return termos.some(termo => inclui(chave, termo)) ? 2 : 1;
+}
+
 const esferas = {executivo:"Executivo", legislativo:"Legislativo", judiciario:"Judiciário", carf:"CARF"};
 
 function universoAcervo(area) {
@@ -1207,7 +1238,7 @@ function renderizarAcervo(area, params) {
 function filtrarAcervo(area, params) {
     const {form, resultados, total} = acervos[area];
     const e = form.elements;
-    const termo = procurar(e.q.value.trim());
+    const termos = termosDeBusca(e.q.value);
     const visao = params.get("visao");
     let registros = universoAcervo(area);
     if (visao === "selecionados") registros = registros.filter(r => perfil?.selecionados.includes(r.id));
@@ -1223,8 +1254,12 @@ function filtrarAcervo(area, params) {
         (!e.nivel.value || r.nivel === e.nivel.value) &&
         (!e.estado.value || estados[edicao.fontes[r.fonte]?.estado] === e.estado.value) &&
         (!e.de.value || (r.data && r.data >= e.de.value)) &&
-        (!e.ate.value || (r.data && r.data <= e.ate.value)) &&
-        procurar([r.titulo,r.resumo,r.orgao,r.colegiado,r.oficial,r.texto_tese,...r.temas,...(r.processos || [])].join(" ")).includes(termo));
+        (!e.ate.value || (r.data && r.data <= e.ate.value)));
+    let notas;
+    if (termos.length) {
+        notas = new Map(registros.map(r => [r.id, relevanciaBusca(r, termos)]));
+        registros = registros.filter(r => notas.get(r.id) > 0);
+    }
     if (visao === "temas") registros = temasJudiciais(registros, params.get("orgao"));
     if (area === "busca" && !controles.some(k => e[k].value)) {
         total.textContent = "";
@@ -1236,7 +1271,10 @@ function filtrarAcervo(area, params) {
     vincularExportacao(form.parentElement.querySelector("[data-exportar]"), registros, area);
     const filtros = Object.fromEntries(params);
     delete filtros.item;
-    resultados.replaceChildren(listaRegistros(ordem(registros), {
+    const ordenados = ordem(registros);
+    if (notas) ordenados.sort((a, b) => notas.get(b.id) - notas.get(a.id)
+        || Number(proposicao(b)) - Number(proposicao(a)) || (b.data || "").localeCompare(a.data || ""));
+    resultados.replaceChildren(listaRegistros(ordenados, {
         pagina:area === "busca" ? undefined : area, filtros:area === "busca" ? undefined : filtros, explicar:visao === "auditoria",
     }));
 }
@@ -1414,8 +1452,47 @@ function quadroDeliberacao(registro) {
     return secao;
 }
 
+function grupoDaFicha(r) {
+    if (r.area === "judiciario") return r.orgao;
+    if (r.area === "legislativo") return r.fonte === "senado" ? "senado" : "camara";
+    return r.fonte;
+}
+
+function linkDaFicha(registro) {
+    const parametros = {item: registro.id};
+    if (registro.oficial) {
+        parametros.ref = registro.oficial;
+        parametros.grupo = grupoDaFicha(registro);
+    }
+    const rota = destino(registro.area, parametros);
+    if (!document.body.hasAttribute("data-painel-publico")) return new URL(rota, location.href).href;
+    const blog = new URL("https://otributaristaminucioso.blogspot.com/p/radar-tributario.html");
+    blog.hash = new URLSearchParams({radar: rota.slice(1)}).toString();
+    return blog.href;
+}
+
+async function copiarLinkDaFicha() {
+    const campo = obter("link-ficha");
+    const feedback = obter("feedback-link");
+    try {
+        await navigator.clipboard.writeText(campo.value);
+        campo.hidden = true;
+        feedback.textContent = "Link copiado.";
+    } catch {
+        campo.hidden = false;
+        campo.focus();
+        campo.select();
+        feedback.textContent = "Copie o endereço selecionado.";
+    }
+    feedback.hidden = false;
+}
+
 function abrirFicha(registro, acionador) {
     if (!ficha.open) focoAnterior = acionador;
+    obter("feedback-link").hidden = true;
+    obter("link-ficha").hidden = true;
+    obter("link-ficha").value = linkDaFicha(registro);
+    obter("copiar-ficha").hidden = location.protocol === "file:" || edicao === window.otmDemonstracao;
     const titulo = no("h2", registro.titulo);
     titulo.id = "titulo-ficha";
     titulo.tabIndex = -1;
@@ -1504,7 +1581,15 @@ function navegar() {
     else if (pagina === "comparador") renderizarComparador(params);
     else if (pagina === "alertas") renderizarAlertas();
     else renderizarAcervo(pagina, params);
-    const registro = edicao.registros.find(r => r.id === params.get("item") && (r.area === pagina || pagina === "calendario"));
+    const item = params.get("item");
+    let registro = edicao.registros.find(r => r.id === item && (r.area === pagina || pagina === "calendario"));
+    if (!registro && item && params.get("ref") && params.get("grupo")) {
+        registro = ordem(edicao.registros.filter(r => r.area === pagina && String(r.oficial) === params.get("ref")
+            && grupoDaFicha(r) === params.get("grupo"))).reverse().find(r => r.area !== "judiciario" || !r.previsto);
+    }
+    const aviso = obter("aviso-ficha");
+    aviso.hidden = !item || Boolean(registro) || !edicao.data;
+    aviso.textContent = aviso.hidden ? "" : "Esta ficha não está disponível na edição atual. Busque pelo número ou assunto no Radar.";
     if (registro) abrirFicha(registro, acionador);
     else if (ficha.open) {
         ficha.close();
@@ -1714,7 +1799,7 @@ obter("fechar-ficha").addEventListener("click", () => ficha.close());
 ficha.addEventListener("close", () => {
     const {pagina, params} = rota();
     if (params.has("item")) {
-        params.delete("item");
+        for (const chave of ["item", "ref", "grupo"]) params.delete(chave);
         history.replaceState(null, "", destino(pagina, Object.fromEntries(params)));
     }
     const atualizado = focoAnterior?.isConnected && !focoAnterior.closest("[hidden]") ? focoAnterior :
@@ -1734,6 +1819,14 @@ document.querySelector(".highlight-controls").addEventListener("click", evento =
     renderizarDestaques();
 });
 montarAcervos();
+obter("copiar-ficha").addEventListener("click", copiarLinkDaFicha);
+obter("busca-rapida").addEventListener("submit", evento => {
+    evento.preventDefault();
+    const q = evento.currentTarget.elements.q.value.trim();
+    const hash = destino("visao-geral", q ? {busca:"1", q} : {busca:"1"});
+    if (location.hash === hash) obter("titulo-busca").focus();
+    else location.hash = hash;
+});
 obter("imprimir-ficha").addEventListener("click", () => window.print());
 window.addEventListener("DOMContentLoaded", () => { aplicarModo(false); carregarEdicao(); });
 
