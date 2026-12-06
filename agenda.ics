@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Radar Tributário
 BEGIN:VEVENT
 UID:evento:0d661123f8a838aecdbd0924@vinimoser047.github.io
-DTSTAMP:20261205T202114Z
+DTSTAMP:20261206T141835Z
 DTSTART:20261208T180000Z
 STATUS:TENTATIVE
 SUMMARY:PL 4398/2025 · Reunião Deliberativa
@@ -14,7 +14,7 @@ URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
 END:VEVENT
 BEGIN:VEVENT
 UID:evento:1910f2f0467ca36fba6e1502@vinimoser047.github.io
-DTSTAMP:20261205T202114Z
+DTSTAMP:20261206T141835Z
 DTSTART:20261208T180000Z
 STATUS:TENTATIVE
 SUMMARY:PLP 55/2025 · Reunião Deliberativa
@@ -23,7 +23,7 @@ URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
 END:VEVENT
 BEGIN:VEVENT
 UID:evento:d68702a73c74cbf6c1fb7957@vinimoser047.github.io
-DTSTAMP:20261205T202114Z
+DTSTAMP:20261206T141835Z
 DTSTART:20261209T120000Z
 STATUS:TENTATIVE
 SUMMARY:PL 783/2023 · Mesa Redonda
@@ -32,7 +32,7 @@ URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
 END:VEVENT
 BEGIN:VEVENT
 UID:evento:0fccc48b60c031d2bc0a2c53@vinimoser047.github.io
-DTSTAMP:20261205T202114Z
+DTSTAMP:20261206T141835Z
 DTSTART:20261209T130000Z
 STATUS:TENTATIVE
 SUMMARY:PL 2626/2025 · Reunião Deliberativa
@@ -41,7 +41,7 @@ URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
 END:VEVENT
 BEGIN:VEVENT
 UID:evento:47465e65d93a5266ea3d6800@vinimoser047.github.io
-DTSTAMP:20261205T202114Z
+DTSTAMP:20261206T141835Z
 DTSTART:20261209T130000Z
 STATUS:TENTATIVE
 SUMMARY:PLP 93/2024 · Reunião Deliberativa
@@ -50,7 +50,7 @@ URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
 END:VEVENT
 BEGIN:VEVENT
 UID:evento:c6e0ed680ed5abd7a66fa367@vinimoser047.github.io
-DTSTAMP:20261205T202114Z
+DTSTAMP:20261206T141835Z
 DTSTART:20261209T130000Z
 STATUS:TENTATIVE
 SUMMARY:PL 2370/2021 · Reunião Deliberativa
