@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:Radar Tributário
 BEGIN:VEVENT
 UID:evento:0d661123f8a838aecdbd0924@vinimoser047.github.io
-DTSTAMP:20261207T120254Z
+DTSTAMP:20261207T225318Z
 DTSTART:20261208T180000Z
 STATUS:TENTATIVE
 SUMMARY:PL 4398/2025 · Reunião Deliberativa
@@ -13,35 +13,26 @@ URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
  ar=legislativo%3Fitem%3Dagenda%253A85573%253A7%253A2556648
 END:VEVENT
 BEGIN:VEVENT
-UID:evento:1910f2f0467ca36fba6e1502@vinimoser047.github.io
-DTSTAMP:20261207T120254Z
-DTSTART:20261208T180000Z
-STATUS:TENTATIVE
-SUMMARY:PLP 55/2025 · Reunião Deliberativa
-URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
- ar=legislativo%3Fitem%3Dagenda%253A85573%253A1%253A2485958
-END:VEVENT
-BEGIN:VEVENT
-UID:evento:d68702a73c74cbf6c1fb7957@vinimoser047.github.io
-DTSTAMP:20261207T120254Z
-DTSTART:20261209T120000Z
-STATUS:TENTATIVE
-SUMMARY:PL 783/2023 · Mesa Redonda
-URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
- ar=legislativo%3Fitem%3Dagenda%253A85629%253A1%253A2349786
-END:VEVENT
-BEGIN:VEVENT
-UID:evento:0fccc48b60c031d2bc0a2c53@vinimoser047.github.io
-DTSTAMP:20261207T120254Z
+UID:evento:0267515d772db99a475450b6@vinimoser047.github.io
+DTSTAMP:20261207T225318Z
 DTSTART:20261209T130000Z
 STATUS:TENTATIVE
-SUMMARY:PL 2626/2025 · Reunião Deliberativa
+SUMMARY:REQ 73/2026 CFT · Reunião Deliberativa
 URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
- ar=legislativo%3Fitem%3Dagenda%253A85654%253A9%253A2518124
+ ar=legislativo%3Fitem%3Dagenda%253A85460%253A2%253A2653888
+END:VEVENT
+BEGIN:VEVENT
+UID:evento:352b822951e95b78ff584605@vinimoser047.github.io
+DTSTAMP:20261207T225318Z
+DTSTART:20261209T130000Z
+STATUS:TENTATIVE
+SUMMARY:REQ 73/2026 CFT · Reunião Deliberativa
+URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
+ ar=legislativo%3Fitem%3Dagenda%253A85460%253A2%253A2660530
 END:VEVENT
 BEGIN:VEVENT
 UID:evento:47465e65d93a5266ea3d6800@vinimoser047.github.io
-DTSTAMP:20261207T120254Z
+DTSTAMP:20261207T225318Z
 DTSTART:20261209T130000Z
 STATUS:TENTATIVE
 SUMMARY:PLP 93/2024 · Reunião Deliberativa
@@ -49,12 +40,48 @@ URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
  ar=legislativo%3Fitem%3Dagenda%253A85605%253A1%253A2434636
 END:VEVENT
 BEGIN:VEVENT
-UID:evento:c6e0ed680ed5abd7a66fa367@vinimoser047.github.io
-DTSTAMP:20261207T120254Z
+UID:evento:a1596c29dbc694401e01815b@vinimoser047.github.io
+DTSTAMP:20261207T225318Z
 DTSTART:20261209T130000Z
 STATUS:TENTATIVE
 SUMMARY:PL 2370/2021 · Reunião Deliberativa
 URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
- ar=legislativo%3Fitem%3Dagenda%253A85605%253A6%253A2288665
+ ar=legislativo%3Fitem%3Dagenda%253A85605%253A5%253A2288665
+END:VEVENT
+BEGIN:VEVENT
+UID:evento:b4587f8e51dc9eac04df247b@vinimoser047.github.io
+DTSTAMP:20261207T225318Z
+DTSTART:20261209T130000Z
+STATUS:TENTATIVE
+SUMMARY:REQ 75/2026 CFT · Reunião Deliberativa
+URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
+ ar=legislativo%3Fitem%3Dagenda%253A85460%253A4%253A2653888
+END:VEVENT
+BEGIN:VEVENT
+UID:evento:dd83e9acb2bb1b36015c716c@vinimoser047.github.io
+DTSTAMP:20261207T225318Z
+DTSTART:20261209T130000Z
+STATUS:TENTATIVE
+SUMMARY:REQ 75/2026 CFT · Reunião Deliberativa
+URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
+ ar=legislativo%3Fitem%3Dagenda%253A85460%253A4%253A2660944
+END:VEVENT
+BEGIN:VEVENT
+UID:evento:f5109eef9c137b845351d135@vinimoser047.github.io
+DTSTAMP:20261207T225318Z
+DTSTART:20261209T130000Z
+STATUS:TENTATIVE
+SUMMARY:PL 3398/2024 · Reunião Deliberativa
+URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
+ ar=legislativo%3Fitem%3Dagenda%253A85656%253A24%253A2456240
+END:VEVENT
+BEGIN:VEVENT
+UID:evento:0969f2c88aa720b90b831889@vinimoser047.github.io
+DTSTAMP:20261207T225318Z
+DTSTART:20261209T160000Z
+STATUS:TENTATIVE
+SUMMARY:PL 1819/2026 · Reunião Deliberativa
+URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
+ ar=legislativo%3Fitem%3Dagenda%253A83415%253A5%253A2616005
 END:VEVENT
 END:VCALENDAR
