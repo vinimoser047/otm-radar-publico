@@ -3,13 +3,4 @@ VERSION:2.0
 PRODID:-//OTM//Radar Tributario//PT-BR
 CALSCALE:GREGORIAN
 X-WR-CALNAME:Radar Tributário
-BEGIN:VEVENT
-UID:evento:256363e4dc5536cd0593880c@vinimoser047.github.io
-DTSTAMP:20261210T110048Z
-DTSTART:20261210T140000Z
-STATUS:TENTATIVE
-SUMMARY:PLP 131/2026 · Sessão Deliberativa
-URL:https://otributaristaminucioso.blogspot.com/p/radar-tributario.html#rad
- ar=legislativo%3Fitem%3Dagenda%253A85715%253A29%253A2623565
-END:VEVENT
 END:VCALENDAR
