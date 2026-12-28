@@ -7743,7 +7743,7 @@ const TributosNCM = (() => {
         const segmentos = [...new Set(cest.filter(x => x[1] !== 28).map(x => d.s[x[1]]).filter(Boolean))];
         return {nome:[4, 5, 6, 7].map(n => d.p[c.slice(0, n)]).filter(Boolean).concat(nome).map(curto).filter((x, i, l) => x !== l[i - 1]).join(" › "), linhas:[
             ["Imposto de Importação", porcento(ii), [ii !== tec && ii != null && "tarifa comum do Mercosul: " + porcento(tec), quota && "há quota ou Ex para este código"].filter(Boolean).join("; ")],
-            ["IPI", porcento(ipi), c.startsWith("8703") && c !== "87031000" ? "alíquota-base, com ajuste por eficiência e potência" : !mantido ? "" : mantido[0] != null ? "na lista preliminar de IPI mantido depois de março de 2027" : "só o Ex 01 está na lista preliminar de IPI mantido"],
+            ["IPI", porcento(ipi), c.startsWith("8703") && c !== "87031000" ? ("alíquota-base, com ajuste por eficiência e potência até 31/12/2026" + (c.startsWith("870323") ? ". A TIPI mantém 9,78% no Ex 01, de 1.500 a 2.000 cm³" : "")) : !mantido ? "" : mantido[0] != null ? "na lista preliminar de IPI mantido depois de março de 2027" : "só o Ex 01 está na lista preliminar de IPI mantido"],
             ["PIS e Cofins", mono ? "Monofásico" : "Regra geral", mono ? mono[0] + ". " + mono[3] : ""],
             ["IBS e CBS", anexo ? (ISENTOS.has(anexo) ? "Possível alíquota zero" : "Possível redução de 60%") : "Sem redução localizada", anexo ? "Anexo " + ROMANOS[anexo] + " da LC 214/2025" : ""],
             ["Substituição tributária", segmentos.length ? "Pode ter, conforme o estado" : "Sem CEST localizado", segmentos.join("; ")],
