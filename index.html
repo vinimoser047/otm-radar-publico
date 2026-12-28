@@ -1258,6 +1258,20 @@ button.campo-rotulo:focus-visible{outline:none}button.campo-rotulo:focus-visible
 }
 @media(min-width:781px) and (max-width:1120px){.view .page-head.com-campo p:not([class^=campo]),#teses .page-head.com-campo p:not([class^=campo]){max-width:44%}}
 
+/* ---------- filtros do acervo: três à vista e o resto em "Mais filtros" ---------- */
+.mais-filtros{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:0;border-radius:var(--r);background:none;color:var(--ac);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.mais-filtros:hover{background:var(--in)}
+.mais-filtros small{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--ac-wash);font:600 12px var(--mono)}
+.mais-filtros[hidden]{display:none}
+@media screen and (min-width:781px){
+  [data-acervo] .filtros-pilula .pilula-ordem{margin-left:auto}
+  [data-acervo] .filtros-pilula:not([data-todos]) [data-guardado]{display:none}
+  [data-acervo] .filtros-pilula[data-todos]>.multi[data-guardado]{animation:entrar-filtro .18s ease-out}
+}
+@media(max-width:780px){.mais-filtros{display:none!important}}
+@keyframes entrar-filtro{from{opacity:0;translate:0 -4px}}
+@media(prefers-reduced-motion:reduce){.filtros-pilula>.multi{animation:none!important}}
+
 </style>
 <style>
 /* =====================================================================
@@ -1807,6 +1821,66 @@ button.campo-rotulo:focus-visible{outline:none}button.campo-rotulo:focus-visible
 .rf-ncm{margin-top:clamp(40px,6vw,72px);max-width:760px}.rf-ncm .rf-secao-cabeca{border-bottom:0;padding-bottom:0}
 .rf-ncm form{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-top:16px}.rf-ncm label{display:grid;gap:6px;font-size:14px;font-weight:600}
 .rf-ncm input{width:210px;min-height:46px;font-size:16px;font-variant-numeric:tabular-nums}.rf-ncm button{min-height:46px}
+
+/* ---------- página da reforma: abas, lista e ficha ao lado ---------- */
+.rf-abas{display:flex;flex-wrap:wrap;gap:4px;width:max-content;max-width:100%;margin:0 0 28px;padding:5px;border-radius:var(--r-bloco);background:var(--painel);scroll-margin:90px 0 110px}
+.rf-abas a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 18px;border-radius:var(--r);color:var(--ink2);font-size:14.5px;font-weight:600;text-decoration:none}
+.rf-abas a:not([aria-current]):hover{background:var(--in);color:var(--ink)}
+.rf-abas [aria-current]{background:var(--pri);color:var(--pri-on)!important}
+.rf-abas small{font:500 13px var(--mono);opacity:.72}
+.rf-aba-curta{display:none}
+@media screen{.rf-parte[data-fora]{display:none}body:not(.sem-campo) .rf-parte .rf-grafico{display:none}}
+.rf-parte .rf-regua{margin-bottom:8px;border-bottom:0}
+.rf-parte .rf-beneficios{margin-top:0}
+.rf-nota-serie{margin:26px 0 0;max-width:90ch}
+.rf-lista{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:clamp(28px,4vw,64px);align-items:start}
+.rf-lista>:is(.rf-grupo,.rf-linha){grid-column:1}
+.rf-grupo{border-top:1px solid var(--line2);scroll-margin-top:80px;outline:0}
+.rf-grupo h2{font-size:inherit}
+.rf-grupo button{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;width:100%;min-height:60px;padding:17px 44px 17px 0;border:0;background:none;color:var(--ink);font:600 20px/1.25 var(--sans);letter-spacing:-.02em;text-align:left;cursor:pointer}
+.rf-grupo button small{font:500 13.5px/1.3 var(--sans);letter-spacing:0;color:var(--ink2)}
+.rf-grupo button:hover span{color:var(--ac)}
+.rf-grupo button::after{content:"";position:absolute;right:16px;top:26px;width:8px;height:8px;border-right:1.8px solid var(--ink3);border-bottom:1.8px solid var(--ink3);transform:rotate(45deg)}
+.rf-grupo button[aria-expanded=true]{padding-bottom:4px}.rf-grupo button[aria-expanded=true]::after{top:30px;transform:rotate(-135deg)}
+.rf-grupo p{padding-bottom:14px;font-size:14px;line-height:1.5;color:var(--ink2);max-width:62ch}
+.rf-linha[hidden],.rf-grupo p[hidden]{display:none}
+.rf-linha{position:relative;display:grid;gap:3px;width:100%;min-height:44px;padding:12px 40px 13px 26px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.rf-linha::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:10px;border-radius:50%;border:2px solid var(--ink3)}
+.rf-linha[data-momento=passado]::before{background:var(--ink3)}
+.rf-linha[data-momento=agora]::before{border-color:var(--ac);background:var(--ac)}
+.rf-linha::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-top:1.8px solid var(--ink3);border-right:1.8px solid var(--ink3);transform:translateY(-50%) rotate(45deg);transition:transform .2s}
+.rf-linha strong{font-size:16px;font-weight:600;line-height:1.35;letter-spacing:-.005em}
+.rf-linha-topo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.rf-linha-topo .meta{font-size:13px}
+.rf-linha .rf-situacao{padding:2px 8px;font-size:12px}
+.rf-linha[data-momento=passado]:not([aria-expanded=true]) strong{color:var(--ink2);font-weight:500}
+.rf-linha:hover{background:var(--in)}
+.rf-linha[aria-expanded=true]{border-radius:var(--r);border-top-color:transparent;background:var(--ac-wash)}
+.rf-linha[aria-expanded=true]::after{border-color:var(--ac)}
+.rf-linha[aria-expanded=true] .rf-situacao:not([data-situacao*=" "],[data-situacao=vigente]){color:var(--ink);border-color:var(--ink3)}
+.rf-parte>.rf-secao-cabeca{margin-bottom:0;border-bottom:0}
+.rf-linha[aria-expanded=true]+.rf-ficha+.rf-linha{border-top-color:transparent}
+.rf-lista .rf-ficha{padding:clamp(20px,2.2vw,32px);border:0;border-radius:var(--r-bloco);background:var(--painel)}
+.rf-lista .rf-ficha::before{display:none}
+.rf-lista .rf-ficha:focus{outline:0;background:var(--painel)}
+.rf-lista .rf-ficha:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.rf-lista .rf-ficha h3{font-size:clamp(20px,1.9vw,26px);line-height:1.2;letter-spacing:-.02em;margin:12px 0 12px;color:var(--ink);text-wrap:balance}
+.rf-lista .rf-ficha .rf-na-edicao{padding:16px 0 0;border-top:1px solid var(--line2);border-radius:0;background:none}
+.rf-lista .rf-ficha .rf-base{margin-top:14px}
+@media screen{.rf-lista .rf-ficha:not([data-aberta]){display:none}}
+@media screen and (min-width:901px){.rf-lista .rf-ficha{grid-column:2;grid-row:1/span var(--filas);position:sticky;top:84px;margin-bottom:24px;animation:rf-entrar .22s ease-out}}
+@keyframes rf-entrar{from{opacity:0;translate:0 6px}}
+@media(prefers-reduced-motion:reduce){.rf-lista .rf-ficha{animation:none!important}}
+@media screen and (max-width:900px){
+  .rf-lista{display:block}
+  .rf-linha::after{top:26px;transform:rotate(135deg)}.rf-linha[aria-expanded=true]::after{top:30px;transform:rotate(-45deg)}
+  .rf-lista .rf-ficha{margin:4px 0 14px}.rf-lista .rf-ficha[data-fase-fechada]{display:none}
+  .rf-lista .rf-ficha :is(h3,.rf-marco-topo){display:none}
+}
+@media screen and (max-width:640px){
+  .rf-abas{display:grid;grid-auto-flow:column;width:100%;gap:2px}.rf-abas a{justify-content:center;padding:6px;font-size:13px;line-height:1.2;text-align:center}.rf-abas small,.rf-aba-longa{display:none}.rf-aba-curta{display:inline}
+}
+@media print{.rf-abas,.rf-linha,.rf-grupo small{display:none!important}.rf-grupo p[hidden]{display:block}.rf-grupo button::after{display:none}.rf-lista{display:block}.rf-lista .rf-ficha{padding:10px 0;background:none}.rf-nota-serie{display:none}}
 
 </style>
   <style media="print">@media print {
@@ -3531,6 +3605,39 @@ function aplicarAcervo(area, mudar) {
     renderizarAcervo(area, params);
 }
 
+// Os três filtros mais usados de cada área ficam à vista; os outros abrem em "Mais filtros"
+const FILTROS_A_VISTA = {legislativo:["especie", "situacao", "tema"], executivo:["orgao", "especie", "tema"], judiciario:["orgao", "tributo_judicial", "tema"],
+    carf:["resultado_carf", "tributo_carf", "tema"], busca:["esfera", "especie", "tema"]};
+
+function recolherFiltros(area, form) {
+    const caixas = new Map([...form.querySelectorAll(".multi")].map(c => [c.dataset.multi, c])), aVista = FILTROS_A_VISTA[area] || FILTROS_A_VISTA.busca;
+    const ordenar = form.querySelector(".pilula-ordem"), periodo = form.querySelector(".pilula-periodo"), botao = no("button", undefined, "mais-filtros");
+    form.querySelector(".pilula-busca").after(...aVista.map(nome => caixas.get(nome)).filter(Boolean));
+    botao.type = "button";
+    botao.setAttribute("aria-expanded", "false");
+    const extras = [...[...caixas].filter(([nome]) => !aVista.includes(nome)).map(([, c]) => c), periodo];
+    form.append(...extras, botao, ordenar);
+    const atualizar = () => {
+        const aberto = form.hasAttribute("data-todos");
+        let guardados = 0;
+        for (const e of extras) {       // filtro em uso nunca fica escondido
+            const emUso = e === periodo ? Boolean(form.elements.de.value || form.elements.ate.value) : Boolean(e.querySelector("input[type=checkbox]:checked"));
+            e.toggleAttribute("data-guardado", !emUso);
+            if (!emUso && !e.hidden) guardados++;
+        }
+        botao.hidden = !guardados;
+        botao.setAttribute("aria-expanded", String(aberto));
+        botao.replaceChildren(aberto ? "Menos filtros" : "Mais filtros", ...(aberto ? [] : [no("small", String(guardados))]));
+    };
+    botao.addEventListener("click", () => {
+        fecharMultis();
+        form.toggleAttribute("data-todos");
+        atualizar();
+        if (form.hasAttribute("data-todos")) extras.find(e => !e.hidden && e.hasAttribute("data-guardado"))?.querySelector("button,input")?.focus();
+    });
+    return atualizar;
+}
+
 function montarAcervos() {
     for (const area of [...Object.keys(porArea), "busca"]) {
         const rotaAcervo = area === "busca" ? "visao-geral" : area;
@@ -3549,8 +3656,9 @@ function montarAcervos() {
                 tema.before(caixa);
             }
         }
+        const recolher = recolherFiltros(area, form);
         const chips = contenedor.querySelector("[data-chips]");
-        acervos[area] = {origens, form, chips, resultados:contenedor.querySelector("[data-resultados]"),
+        acervos[area] = {origens, form, chips, recolher, resultados:contenedor.querySelector("[data-resultados]"),
             total:contenedor.querySelector("[data-contagem]")};
         if (area === "legislativo") contenedor.querySelector("[data-auditoria]").hidden = false;
         if (area === "busca") contenedor.querySelector("[data-esfera]").hidden = false;
@@ -3739,6 +3847,7 @@ function renderizarAcervo(area, params) {
         montarMulti(caixa, valores, marcados[nome], contagem, v => rotuloDaOpcaoAcervo(nome, v));
         caixa.hidden = nome === "esfera" ? area !== "busca" : valores.length < 2 && !marcados[nome].length;
     }
+    acervos[area].recolher();
     const chips = [];
     if (params.get("q")) chips.push({nome:"q", valor:params.get("q"), texto:"“" + params.get("q") + "”", campo:ROTULOS_ACERVO.q});
     for (const nome of filtros) for (const valor of marcados[nome]) chips.push({nome, valor, texto:rotuloDaOpcaoAcervo(nome, valor), campo:ROTULOS_ACERVO[nome]});
@@ -8105,7 +8214,7 @@ function reguaDaReforma(reforma) {
     for (const m of reforma.marcos.filter(m => m.data && m.data < FIM_REGUA)) {
         const ponto = link("", destino("reforma", {marco:m.id}));
         ponto.className = "rf-ponto";
-        ponto.dataset.momento = m.momento;
+        ponto.dataset.momento = momentoHoje(m);
         ponto.style.setProperty("--x", posicaoNaRegua(m.data) + "%");
         ponto.title = periodoDoMarco(m) + " · " + m.titulo;
         ponto.setAttribute("aria-label", ponto.title);
@@ -8124,7 +8233,7 @@ function cartaoDoMarco(reforma, m) {
     const topo = no("p", undefined, "rf-marco-topo");
     topo.append(no("span", periodoDoMarco(m), "rf-quando"));
     // o prazo que venceu depois da revisão do conteúdo deixa de aparecer como aberto
-    const estado = m.situacao === "aberto" && !marcoAberto(m) ? "encerrado" : m.situacao;
+    const estado = situacaoDoMarco(m);
     const situacao = no("span", SITUACOES_REFORMA[estado] || estado, "rf-situacao");
     situacao.dataset.situacao = estado;
     topo.append(situacao);
@@ -8210,44 +8319,148 @@ function renderizarReforma(params) {
         }
         partes.push(alerta);
     }
-    partes.push(reguaDaReforma(reforma));
-    const datados = reforma.marcos.filter(m => m.data);
-    for (const fase of reforma.fases || []) {
-        const marcos = datados.filter(m => m.fase === fase.id);
-        if (!marcos.length) continue;
-        const secao = no("section", undefined, "rf-secao");
-        secao.id = "rf-fase-" + fase.id;
-        secao.tabIndex = -1;
-        const cabeca = no("header", undefined, "rf-secao-cabeca");
-        cabeca.append(no("p", fase.inicio.slice(0, 4) + (fase.fim ? (fase.fim.slice(0, 4) !== fase.inicio.slice(0, 4) ? " a " + fase.fim.slice(0, 4) : "") : " em diante"), "rf-quando"),
-            no("h2", fase.nome), no("p", fase.texto));
-        const lista = no("div", undefined, "rf-marcos");
-        lista.append(...marcos.map(m => cartaoDoMarco(reforma, m)));
-        secao.append(cabeca, lista);
-        partes.push(secao);
-        if (fase.id === "transicao") {
-            const grafico = graficoIcmsIss(reforma);
-            if (grafico) partes.push(grafico);
-        }
+    const mudancas = (reforma.mudancas || []).filter(m => !m.data || m.data >= hojeDaReforma()), beneficios = blocoDosBeneficios(reforma);
+    const parte = {mudancas:mudancas.length && "mudancas", beneficios:beneficios && "beneficios"}[params.get("parte")] || "linha";
+    const abas = no("nav", undefined, "rf-abas");
+    abas.setAttribute("aria-label", "Partes da página");
+    for (const [id, nome, curto, n] of [["linha", "Linha do tempo", "Linha do tempo", reforma.marcos.length], ["mudancas", "O que mais muda em 2027", "Mais mudanças", mudancas.length], ["beneficios", "Benefícios e o corte de 20%", "Benefícios", reforma.beneficios?.itens?.length]]) {
+        if (!n) continue;
+        const a = link("", destino("reforma", {parte:id}));
+        a.append(no("span", nome, "rf-aba-longa"), no("span", curto, "rf-aba-curta"), no("small", String(n)));
+        if (id === parte) a.setAttribute("aria-current", "page");
+        abas.append(a);
     }
-    const semData = reforma.marcos.filter(m => !m.data);
-    if (semData.length) {
-        const secao = no("section", undefined, "rf-secao");
-        secao.id = "rf-fase-sem-data";
-        const cabeca = no("header", undefined, "rf-secao-cabeca");
-        cabeca.append(no("h2", "Ainda sem data"), no("p", "Etapas que ainda dependem de regulamentação ou de julgamento."));
-        const lista = no("div", undefined, "rf-marcos");
-        lista.append(...semData.map(m => cartaoDoMarco(reforma, m)));
-        secao.append(cabeca, lista);
-        partes.push(secao);
+    partes.push(abas);
+
+    // linha do tempo: um marco por linha, com a ficha ao lado (ou logo abaixo, no celular)
+    const linha = no("div", undefined, "rf-parte"), semData = reforma.marcos.filter(m => !m.data), datados = reforma.marcos.filter(m => m.data);
+    const anos = fase => fase.inicio.slice(0, 4) + (fase.fim ? (fase.fim.slice(0, 4) !== fase.inicio.slice(0, 4) ? " a " + fase.fim.slice(0, 4) : "") : " em diante");
+    const grupos = (reforma.fases || []).map(fase => ({id:"rf-fase-" + fase.id, quando:anos(fase), nome:fase.nome, texto:fase.texto, itens:datados.filter(m => m.fase === fase.id)}));
+    grupos.push({id:"rf-fase-sem-data", nome:"Ainda sem data", texto:"Etapas que ainda dependem de regulamentação ou de julgamento.", itens:semData});
+    const pedido = reforma.marcos.find(m => m.id === params.get("marco"));
+    const inicial = pedido || abertos[0] || datados.find(m => m.data >= hojeDaReforma()) || datados.at(-1);
+    const linhaDoMarco = m => {
+        const estado = situacaoDoMarco(m), situacao = no("span", SITUACOES_REFORMA[estado] || estado, "rf-situacao");
+        situacao.dataset.situacao = estado;
+        return {momento:momentoHoje(m), quando:periodoDoMarco(m), titulo:m.titulo, situacao, ficha:cartaoDoMarco(reforma, m)};
+    };
+    linha.append(reguaDaReforma(reforma), listaComFicha(grupos, linhaDoMarco, inicial, id => ({marco:id})));
+    const grafico = graficoIcmsIss(reforma);
+    if (grafico) {      // a escada 3D do topo já mostra a série; o gráfico plano fica para a impressão e para quem não tem 3D
+        const nota = no("p", "", "meta rf-nota-serie");
+        nota.append("Sobre o gráfico do topo: ", ...grafico.querySelector("figcaption").cloneNode(true).childNodes);
+        linha.append(grafico, nota);
     }
-    partes.push(...[blocoDasMudancas(reforma), blocoDosBeneficios(reforma)].filter(Boolean), rodapeDaReforma(reforma));
+
+    const outras = no("div", undefined, "rf-parte"), pedida = mudancas.find(m => m.id === params.get("mudanca"));
+    if (mudancas.length) {
+        outras.id = "rf-mudancas";
+        const cabeca = no("header", undefined, "rf-secao-cabeca");
+        cabeca.append(no("h2", "O que mais muda em 2027"), no("p", "Alíquotas, regimes e prazos de fora da reforma."));
+        outras.append(cabeca, listaComFicha([{itens:mudancas}], m => ({quando:m.data ? data(m.data) : "Sem data", falta:faltaParaMudanca(m), titulo:m.titulo, ficha:fichaDaMudanca(reforma, m)}),
+            pedida || mudancas[0], id => ({parte:"mudancas", mudanca:id})));
+    }
+    const corte = no("div", undefined, "rf-parte");
+    if (beneficios) corte.append(beneficios);
+    for (const [id, bloco] of [["linha", linha], ["mudancas", outras], ["beneficios", corte]]) if (bloco.childElementCount) {
+        bloco.toggleAttribute("data-fora", id !== parte);
+        partes.push(bloco);
+    }
+    partes.push(rodapeDaReforma(reforma));
     raiz.replaceChildren(...partes);
-    const alvo = params.get("parte") === "mudancas" ? obter("rf-mudancas") : params.get("marco") ? obter("rf-" + params.get("marco")) : params.get("fase") ? obter("rf-fase-" + params.get("fase")) : null;
-    if (alvo) {
-        alvo.scrollIntoView({block:"start", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
-        if (!navegacaoSilenciosa) alvo.focus({preventScroll:true});
+
+    const suave = {behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"};
+    const aberta = pedido ? obter("rf-" + pedido.id) : pedida ? obter("rf-m-" + pedida.id) : null;
+    const fase = params.get("fase") && document.getElementById("rf-fase-" + params.get("fase"));
+    if (aberta) {
+        aberta.previousElementSibling.scrollIntoView({block:"center", ...suave});
+        if (!navegacaoSilenciosa) aberta.focus({preventScroll:true});
+    } else if (fase) {
+        fase.abrir();
+        fase.scrollIntoView({block:"start", ...suave});
+        if (!navegacaoSilenciosa) fase.focus({preventScroll:true});
+    } else if (params.get("parte")) {
+        abas.scrollIntoView({block:"nearest", ...suave});
+        if (!navegacaoSilenciosa) abas.querySelector("[aria-current]").focus({preventScroll:true});
     } else focar(obter("titulo-reforma"));
+}
+
+// a edição pode ter dias: o que já passou se mede pela data de hoje
+const momentoHoje = m => !m.data ? "sem data" : (m.ate || m.data) < hojeDaReforma() ? "passado" : m.data <= hojeDaReforma() ? "agora" : "futuro";
+const situacaoDoMarco = m => m.situacao === "aberto" && !marcoAberto(m) ? "encerrado" : m.situacao;
+
+function faltaParaMudanca(m) {
+    const dias = m.data ? diasEntre(hojeDaReforma(), m.data) : null;
+    return dias === null ? "Depende de ato do governo" : dias === 0 ? "é hoje" : dias === 1 ? "amanhã" : "em " + dias + " dias";
+}
+
+function fichaDaMudanca(reforma, m) {
+    const ficha = no("article", undefined, "rf-marco"), topo = no("p", undefined, "rf-marco-topo"), base = no("p", undefined, "rf-base");
+    ficha.id = "rf-m-" + m.id;
+    ficha.tabIndex = -1;
+    topo.append(no("span", m.data ? data(m.data) : "Sem data", "rf-quando"), no("span", faltaParaMudanca(m), "meta"));
+    base.append(no("span", "Base: ", "rf-rotulo"), m.base + " ", linksDasFontes(reforma, m.fontes));
+    ficha.append(topo, no("h3", m.titulo), no("p", m.texto, "rf-texto"), base);
+    return ficha;
+}
+
+// Uma linha por item e uma ficha aberta por vez. Todas as fichas ficam na página, para a impressão sair completa.
+function listaComFicha(grupos, montar, inicial, params) {
+    const caixa = no("div", undefined, "rf-lista"), estreito = matchMedia("(max-width: 900px)");
+    const abrir = (botao, abre) => {
+        for (const b of caixa.querySelectorAll(".rf-linha")) {
+            const aberta = b === botao && abre;
+            b.setAttribute("aria-expanded", String(aberta));
+            b.nextElementSibling.toggleAttribute("data-aberta", aberta);
+        }
+    };
+    let filas = 0, botaoInicial;
+    for (const grupo of grupos) {
+        if (!grupo.itens.length) continue;
+        const linhas = [];
+        if (grupo.nome) {       // a fase abre e fecha; começa aberta só a que tem a ficha em exibição
+            const cabeca = no("header", undefined, "rf-grupo"), titulo = no("h2"), chave = no("button"), texto = no("p", grupo.texto);
+            cabeca.id = grupo.id;
+            cabeca.tabIndex = -1;
+            chave.type = "button";
+            chave.append(no("span", grupo.nome), no("small", [grupo.quando, grupo.itens.length + (grupo.itens.length === 1 ? " marco" : " marcos")].filter(Boolean).join(" · ")));
+            titulo.append(chave);
+            cabeca.append(titulo, texto);
+            cabeca.mostrar = aberta => {
+                chave.setAttribute("aria-expanded", String(aberta));
+                texto.hidden = !aberta;
+                for (const l of linhas) { l.hidden = !aberta; l.nextElementSibling.toggleAttribute("data-fase-fechada", !aberta); }
+            };
+            cabeca.abrir = () => cabeca.mostrar(true);
+            chave.addEventListener("click", () => cabeca.mostrar(chave.getAttribute("aria-expanded") !== "true"));
+            caixa.append(cabeca);
+            filas++;
+        }
+        for (const item of grupo.itens) {
+            const {momento, quando, falta, titulo, situacao, ficha} = montar(item), botao = no("button", undefined, "rf-linha"), topo = no("span", undefined, "rf-linha-topo");
+            botao.type = "button";
+            botao.dataset.momento = momento || "futuro";
+            botao.setAttribute("aria-controls", ficha.id);
+            topo.append(no("span", quando, "rf-linha-quando"), ...(situacao ? [situacao] : []), ...(falta ? [no("span", falta, "meta")] : []));
+            botao.append(topo, no("strong", titulo));
+            botao.addEventListener("click", () => {
+                const fecha = estreito.matches && botao.getAttribute("aria-expanded") === "true";
+                const antes = botao.getBoundingClientRect().top;
+                abrir(botao, !fecha);
+                if (estreito.matches) scrollBy({top:botao.getBoundingClientRect().top - antes, behavior:"instant"});      // a ficha que fechou acima não pode tirar a linha do lugar
+                history.replaceState(null, "", location.pathname + location.search + destino("reforma", fecha ? {} : params(item.id)));
+            });
+            ficha.classList.add("rf-ficha");
+            caixa.append(botao, ficha);
+            linhas.push(botao);
+            filas++;
+            if (item === inicial) botaoInicial = botao;
+        }
+        if (grupo.nome) caixa.querySelector("#" + grupo.id).mostrar(grupo.itens.includes(inicial));
+    }
+    caixa.style.setProperty("--filas", filas);
+    if (botaoInicial) abrir(botaoInicial, true);
+    return caixa;
 }
 
 /* ---------- O que muda para mim ---------- */
