@@ -17,7 +17,7 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("otm-tema")==="claro"?"light":"dark"}catch{document.documentElement.dataset.theme="dark"}</script>
 <style>
 /* =====================================================================
-   Radar Tributário · visual novo (beta visual 4)
+   Radar Tributário · visual novo (beta visual 5)
    Um campo de pontos com os registros da edição, lente da empresa e modo para a diretoria.
    Escuro como base, vinho como marca, linhas finas no lugar de cartões, menu inferior de vidro.
    Só aparência. Dados, rotas e regras continuam em radar.js e nos demais módulos.
@@ -625,7 +625,7 @@ a.trilho-marco:hover{color:var(--ac);text-decoration:underline}
 .campo-rotulo.miudo span{font-size:12px;font-weight:500;color:var(--ink3)}
 .campo-rotulo.lado span{transform:translate(0,-50%);text-align:left}
 .campo-rotulo.lado b{display:inline;margin-left:8px}
-.campo-rotulo[data-vazio]{opacity:.35}
+.campo-rotulo[data-vazio]{opacity:.6}
 .campo-alvo{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;display:grid;place-items:center;pointer-events:auto;cursor:pointer;border-radius:50%;animation:surgir .5s 1.1s var(--curva) both}
 @keyframes surgir{from{opacity:0}to{opacity:1}}
 .campo-alvo span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--campo-quente);color:#1a060c;font:600 13px/1 var(--mono);transition:scale var(--medio) var(--curva)}
@@ -747,9 +747,8 @@ a.trilho-marco:hover{color:var(--ac);text-decoration:underline}
 .page-head.page-head{position:relative;grid-template-columns:minmax(0,1fr);gap:16px;align-content:end;min-height:clamp(230px,25vw,350px);padding-block:40px clamp(26px,3vw,40px);margin-bottom:28px;border-bottom:1px solid var(--line2)}
 .page-head.com-campo{margin-inline:calc(50% - 50vw);padding-inline:max(var(--margem),calc(50vw - 720px + var(--margem)));overflow:hidden;background:radial-gradient(60% 120% at 80% 50%,#2a1019,transparent 75%)}
 :root[data-theme="light"] .page-head.com-campo{background:radial-gradient(60% 120% at 80% 50%,#fff,transparent 75%)}
-.page-head>:is(h1,p:not(.campo-dica)){position:relative;pointer-events:none}
+.page-head>:is(h1,p:not([class])){position:relative;pointer-events:none}
 .page-head h1{font-size:clamp(42px,6.1vw,92px);font-weight:600;letter-spacing:-.055em;line-height:1}
-.page-head .campo-rotulo:not(.lado){display:none}
 .panel{background:none;border:0;border-top:1px solid var(--line2);border-radius:0;padding:24px 0}
 [data-acervo]>.panel{border-top:0;padding-top:0}
 [data-acervo] .filtros-pilula{gap:8px;padding:14px;border-radius:var(--r-bloco);background:var(--painel)}
@@ -851,7 +850,6 @@ a.trilho-marco:hover{color:var(--ac);text-decoration:underline}
   .horizonte-anos strong{font-size:12px;left:4px}.horizonte-anos span{font-size:12px;left:4px}
   .horizonte-anos [data-hoje] span::after{content:""}
   .page-head.page-head{min-height:210px}.page-head h1{font-size:clamp(38px,11.4vw,60px);text-wrap:wrap}
-  .page-head.com-campo canvas{opacity:.42}
   .comando{position:fixed;left:12px;right:12px;top:calc(var(--topo) + 4px);width:auto}
   .diretoria-pontos,.diretoria-barra>[data-abrir-lente]{display:none}.diretoria-conta{margin:0 auto}
 }
@@ -909,7 +907,6 @@ button.campo-rotulo:hover span{background:var(--in);color:var(--ink)}
 button.campo-rotulo[aria-pressed=true] span{background:var(--ink);color:var(--bg);text-shadow:none}
 button.campo-rotulo[aria-pressed=true] b{color:inherit}
 button.campo-rotulo:focus-visible{outline:none}button.campo-rotulo:focus-visible span{outline:2px solid var(--ac)}
-.page-head button.campo-rotulo{pointer-events:none}
 
 /* leitor: a página usa a altura da lista */
 .leitor{align-items:stretch}
@@ -1207,12 +1204,59 @@ button.campo-rotulo:focus-visible{outline:none}button.campo-rotulo:focus-visible
 .resumo-semana>a{font-size:14px;font-weight:600}
 @media screen and (max-width:780px){.desde-visita{grid-template-columns:minmax(0,1fr)}#desde-visita-lista li{grid-template-columns:minmax(0,1fr)}#desde-visita-lista li .meta{grid-column:1}.resumo-semana>a{min-height:44px;display:inline-flex;align-items:center}}
 @media print{.saudacao,.desde-visita,.resumo-semana,.equipe-barra,.dialogo-curto{display:none!important}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.nota-tema{margin:0 0 20px;padding:18px 20px;border:1px solid var(--line2);border-radius:var(--r-painel);background:var(--in)}
-.nota-tema h2{margin:0 0 8px;font-size:18px}
-.nota-tema p{max-width:68ch;margin:0 0 8px}
-.nota-tema-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0}
-.nota-tema-links a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- modelos 3D ---------- */
+.page-head.com-campo{min-height:clamp(330px,31vw,460px);touch-action:pan-y}
+.campo-rotulo[data-oculto]{opacity:0;pointer-events:none}
+.campo-rotulo i,.campo-legenda i{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:2px;vertical-align:.04em}
+.campo-rotulo.esquerda span{transform:translate(-100%,-50%);text-align:right}
+.campo-rotulo b{font-variant-numeric:tabular-nums}
+.campo-rotulo.acima span{transform:translate(-50%,-100%)}
+.page-head.com-campo>:is(h1,p:not([class])){z-index:1}
+.page-head.com-campo>p:not([class]){max-width:min(62ch,39vw)}
+.page-head.com-campo h1{max-width:8.7em}
+.campo-legenda.campo-legenda{position:absolute;z-index:1;right:max(var(--margem),calc(50vw - 720px + var(--margem)));bottom:16px;margin:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 16px;max-width:min(54%,620px);font-size:12.5px;line-height:1.4;color:var(--ink3);pointer-events:none}
+.palco-tela .campo-legenda.campo-legenda{display:none}
+.campo-resumo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.funil-legenda .btn-texto{margin-left:10px}
+.campo-alvo span{box-shadow:0 0 0 3px color-mix(in srgb,var(--campo-quente) 22%,transparent)}
+@media(max-width:780px){
+  .page-head.page-head.com-campo{min-height:0;padding-bottom:276px}
+  .page-head.com-campo>p:not([class]){max-width:none}
+  .campo-legenda.campo-legenda{left:var(--margem);right:var(--margem);bottom:14px;max-width:none;justify-content:center}
+  .palco-tela .campo-legenda.campo-legenda{display:flex;bottom:4px}
+  .page-head .campo-rotulo.miudo{display:none}
+}
+.sem-campo .page-head.page-head.com-campo{min-height:0;padding-bottom:clamp(26px,3vw,40px)}
+@media print{.page-head.page-head.com-campo{padding-bottom:0}.campo-legenda{display:none}}
+
+/* ---------- modelos no meio da página ---------- */
+#horizonte-linha[data-tom=vinho]{--campo-quente:#ff8fa8;--campo-linha:#c98a98;--esfera-legislativo:#ff8fa8;--esfera-executivo:#4fb89d;--esfera-judiciario:#e6b45c;--esfera-carf:#a9b4f2}
+#horizonte-linha>canvas,.tes-mesa>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+#horizonte-linha.com-interno{height:clamp(230px,20vw,310px)}
+#horizonte-linha.com-interno>svg{display:none}
+#horizonte-linha.com-interno .horizonte-anos{pointer-events:none;z-index:1}
+#horizonte-linha.com-interno .horizonte-anos button::before,#horizonte-linha.com-interno .horizonte-anos strong{display:none}
+#horizonte-linha.com-interno .horizonte-anos span{left:0;right:0;bottom:0;padding:9px 4px;text-align:center;pointer-events:auto;border-radius:var(--r);opacity:.86}
+#horizonte-linha.com-interno .horizonte-anos button:hover span{background:#ffffff1f}
+#horizonte-linha.com-interno .horizonte-anos [data-ativo] span{opacity:1;background:#ffffff2e}
+#horizonte-linha .campo-rotulo span{color:#fff;font:600 14px var(--mono);text-shadow:0 0 10px #4a1428,0 0 3px #4a1428}
+.tes-mesa{position:relative;height:clamp(250px,22vw,320px);margin:4px 0 2px}
+#teses .tes-placar:not(.com-mesa) .tes-mesa{display:none}
+.tes-placar.com-mesa :is(.tes-faixa,.tes-legenda){display:none}
+.tes-mesa .campo-rotulo span{text-shadow:none}
+.tes-mesa :is(button.campo-rotulo) b{display:inline;margin-left:8px}
+@media(max-width:780px){
+  #horizonte-linha.com-interno{height:210px}
+  #horizonte-linha .campo-rotulo span{font-size:12px}
+  .tes-mesa{height:285px}
+}
+@media print{
+  :is(#horizonte-linha,.tes-mesa)>:is(canvas,.campo-rotulos,.campo-dica),.tes-mesa{display:none!important}
+  #horizonte-linha.com-interno>svg,#horizonte-linha.com-interno .horizonte-anos strong{display:block}
+  .tes-placar.com-mesa .tes-faixa{display:flex}.tes-placar.com-mesa .tes-legenda{display:flex}
+}
+@media(min-width:781px) and (max-width:1120px){.view .page-head.com-campo p:not([class^=campo]),#teses .page-head.com-campo p:not([class^=campo]){max-width:44%}}
 
 </style>
 <style>
@@ -1537,6 +1581,12 @@ button.campo-rotulo:focus-visible{outline:none}button.campo-rotulo:focus-visible
 :root:not([data-theme="light"]) #teses .tes-tribunal.t-stj{color:#8db7ea;border-color:#4c678c}
 #teses :is(.tes-placar,.tes-abas){border-radius:var(--r-painel)}#teses .tes-abas button{border-radius:var(--r)}
 #teses .tes-seg{border-radius:3px}
+:root:not([data-theme="light"]) #teses .tes-tribunal.t-carf{color:#ff9cb3;border-color:#8a4a5c}
+:root:not([data-theme="light"]) #teses .tes-tribunal.t-stf{color:#c3b2ec;border-color:#6a5a92}
+:root:not([data-theme="light"]) #teses .tes-marca.vinculante{color:#ffc2cf;border-color:#8a4a5c}
+@media(min-width:781px){#teses .tes-cab{grid-template-columns:6px minmax(0,1fr) 262px 22px}}
+#teses .tes-detalhe{background:none}
+:root:not([data-theme="light"]) #teses .tes-enunciado mark{background:linear-gradient(180deg,transparent 88%,#e6b45c 88%);color:#f2cd8b}
 
 </style>
 <style>
@@ -1780,6 +1830,9 @@ button.campo-rotulo:focus-visible{outline:none}button.campo-rotulo:focus-visible
   .conteudo-impresso h1, .conteudo-impresso h2, .conteudo-impresso h3 { break-after: avoid; }
 }
 </style>
+
+
+
 
 
 
@@ -2043,7 +2096,7 @@ button.campo-rotulo:focus-visible{outline:none}button.campo-rotulo:focus-visible
     <div id="otm-reforma-raiz"></div>
   </section>
   <section id="para-mim" class="page" aria-labelledby="titulo-para-mim" hidden>
-    <header class="page-head"><h1 id="titulo-para-mim" tabindex="-1">O que muda para mim</h1><p>Escolha o regime, o setor e as operações da empresa. A página reúne o que a reforma muda para esse perfil, os prazos que vêm aí e o que a edição trouxe sobre o assunto.</p></header>
+    <header class="page-head com-campo" data-campo="para-mim"><h1 id="titulo-para-mim" tabindex="-1">O que muda para mim</h1><p>Escolha o regime, o setor e as operações da empresa. A página reúne o que a reforma muda para esse perfil, os prazos que vêm aí e o que a edição trouxe sobre o assunto.</p></header>
     <div id="otm-para-mim-raiz"></div>
   </section>
   <section id="acompanhando" class="page" aria-labelledby="titulo-acompanhando" hidden>
@@ -2070,7 +2123,7 @@ button.campo-rotulo:focus-visible{outline:none}button.campo-rotulo:focus-visible
     </div>
   </section>
   <section id="teses" class="page" aria-labelledby="titulo-teses" hidden>
-    <header class="page-head"><h1 id="titulo-teses" tabindex="-1">Painel de teses</h1><p>Temas tributários do STF e do STJ e súmulas do CARF. Consulte a questão em disputa, o resultado divulgado e os próximos julgamentos.</p></header>
+    <header class="page-head com-campo" data-campo="teses"><h1 id="titulo-teses" tabindex="-1">Painel de teses</h1><p>Temas tributários do STF e do STJ e súmulas do CARF. Consulte a questão em disputa, o resultado divulgado e os próximos julgamentos.</p></header>
     <div id="otm-teses-raiz"></div>
   </section>
   <section id="comparador" class="page" aria-labelledby="titulo-comparador" hidden>
@@ -2128,7 +2181,7 @@ button.campo-rotulo:focus-visible{outline:none}button.campo-rotulo:focus-visible
     <div id="alertas-lista" class="panel"></div>
   </section>
   <section id="fontes" class="page" aria-labelledby="titulo-fontes" hidden>
-    <header class="page-head"><h1 id="titulo-fontes" tabindex="-1">Fontes e metodologia</h1><p>Origem, periodicidade, janela consultada, estado da coleta e limitações.</p></header>
+    <header class="page-head com-campo" data-campo="fontes"><h1 id="titulo-fontes" tabindex="-1">Fontes e metodologia</h1><p>Origem, periodicidade, janela consultada, estado da coleta e limitações.</p></header>
     <section class="panel" aria-labelledby="titulo-inventario"><h2 id="titulo-inventario">Catálogo de fontes</h2><div id="catalogo"></div></section>
     <section class="panel section-gap" aria-labelledby="titulo-portais">
       <h2 id="titulo-portais">Consulta direta a portais oficiais</h2>
@@ -2569,7 +2622,7 @@ function hojeDaLeitura() {
     return typeof hojeDaReforma === "function" ? hojeDaReforma() : edicao.data;
 }
 
-/* O calendário traz deliberações de plenário, julgamentos do STF e do STJ e datas em que a lei muda. CARF, Executivo,
+/* O calendário traz deliberações de plenário, julgamentos do STF e do STJ e marcos da reforma. CARF, Executivo,
    comissões e andamentos só entram quando a pessoa acompanha a matéria. O motor marca a pauta em `pauta`. */
 const calendarios = new WeakMap();
 
@@ -2689,7 +2742,7 @@ function listaRegistros(registros, {chamada, pagina, filtros, explicar, agrupar 
     const bloco = no("div", undefined, "lista-paginada");
     bloco.append(lista, mais);
     desenhar();
-    if (itens.length < registros.length) bloco.prepend(no("p", itens.length + (itens.length === 1 ? " matéria · " : " matérias · ") + registros.length + " registros; movimentos e republicações da mesma matéria ficam juntos", "meta"));
+    if (itens.length < registros.length) bloco.prepend(no("p", itens.length + (itens.length === 1 ? " item na lista · " : " itens na lista · ") + registros.length + " registros; movimentos e republicações repetidos ficam juntos", "meta"));
     return bloco;
 }
 
@@ -3735,6 +3788,12 @@ function notaDoTeto(area) {
     return nota;
 }
 
+// o mesmo recorte da lista, para o modelo 3D acender o que passou no filtro
+function registrosDoFiltro(area, params) {
+    const marcados = Object.fromEntries(filtrosDoAcervo(area).map(nome => [nome, escolhas(params, nome)]));
+    return baseDoAcervo(area, params).filter(r => passaMulti(r, marcados, (nome, x) => campoDoAcervo(nome, x, area)));
+}
+
 function filtrarAcervo(area, params) {
     const {form, resultados, total} = acervos[area];
     const termos = termosDeBusca(params.get("q") || "");
@@ -4329,7 +4388,7 @@ function leituraExecutivaDaFicha(registro) {
             acordao.origem === "manual" ? "Leitura auditada do inteiro teor" : "Análise automática do inteiro teor";
         secao.append(no("p", rotulo, "meta"));
         campos.append(detalhesDoDestaque(pendente ? "Questão em discussão" : "Resumo", acordao.resumo),
-            detalhesDoDestaque(pendente ? "Andamento oficial" : "O que foi decidido", acordao.andamento || acordao.decisao),
+            detalhesDoDestaque(pendente ? "Andamento" : "O que foi decidido", acordao.andamento || acordao.decisao),
             detalhesDoDestaque(pendente ? "Possível efeito prático" : "O que isso significa na prática", acordao.pratica));
         if (pendente || judicial) campos.append(detalhesDoDestaque(pendente ? "O que acompanhar" : "Alcance do julgado", acordao.escopo));
         const documento = pendente?.documento || "Acórdão de afetação";
@@ -7127,6 +7186,7 @@ function desenharTeses({tudo = false, lista = false} = {}) {
     desenharOpcoesTributo();
     desenharChips();
     desenharLista();
+    desenharMesa();
 }
 
 /* ---------- Placar (cabo de guerra) ---------- */
@@ -7236,6 +7296,27 @@ function desenharPlacar() {
         requestAnimationFrame(() => requestAnimationFrame(() => faixa.classList.remove("animar")));
     }
 }
+
+/* ---------- Mesa do placar: uma peça por tese, e o filtro da lista apaga as demais ---------- */
+const MESA = document.createElement("div");
+MESA.className = "tes-mesa";
+function desenharMesa() {
+    const caixa = document.getElementById("tes-placar"), faixa = caixa?.querySelector(".tes-faixa");
+    if (!faixa || typeof Palco === "undefined" || document.body.classList.contains("sem-campo")) return;
+    if (MESA.nextElementSibling !== faixa) faixa.before(MESA);
+    caixa.classList.add("com-mesa");      // a mesa precisa estar visível para ser medida
+    const l = MESA.clientWidth, a = MESA.clientHeight;
+    if (!l) return;
+    const itens = itensDaAba().map(i => {
+        const {lado, firme} = ladoDaTese(i);
+        return {id:i.id, grupo:grupoDoFiltro(lado), firme, aceso:passaFiltros(i), texto:i.titulo + ": " + (i.tese || i.questao || ""), nota:tributosDaTese(i).join(", "),
+            acao:() => { location.hash = destino("teses", {...(TESES.aba === "carf" ? {aba:"carf"} : {}), tese:i.id}); }};
+    }).sort((x, y) => Number(y.firme) - Number(x.firme) || x.nota.localeCompare(y.nota, "pt-BR"));
+    const pronto = Palco.interno(MESA, (L, A) => [0, 8, L, A - 58], {forma:"placar", grupo:TESES.filtro, contexto:{itens, razao:l / (a - 58),
+        aoGrupo:g => { TESES.filtro = TESES.filtro === g ? "todas" : g; desenharTeses(); sincronizarEndereco(); }}});
+    caixa.classList.toggle("com-mesa", pronto);
+}
+addEventListener("resize", () => { if (MESA.isConnected && MESA.clientWidth && MESA.clientWidth !== MESA.larguraAnterior) { MESA.larguraAnterior = MESA.clientWidth; desenharMesa(); } });
 
 /* ---------- Filtros ---------- */
 
@@ -8831,132 +8912,420 @@ obter("cartao-ficha-botao").addEventListener("click", alternarPainelDoCartao);
 </script>
 <script>
 "use strict";
-/* Campo: cada ponto é um registro da edição, desenhado em WebGL sem biblioteca.
-   Os mesmos pontos se rearranjam em radar, dias e temas; a luz marca o recorte escolhido.
-   Este módulo só desenha. Quem escolhe o recorte é palco.js. */
-const Campo = (() => {
-    const AREAS = ["legislativo", "executivo", "judiciario", "carf"];
-    const NOMES = {executivo:"Executivo", legislativo:"Legislativo", judiciario:"Judiciário", carf:"CARF"};
-    const reduzir = matchMedia("(prefers-reduced-motion: reduce)");
-    const FOV = 36 * Math.PI / 180, DURACAO = 1500;
-    const VISTA = {radar:{pitch:.60, dist:2.95, alvo:[0, .06, 0], yaw:.42}, dias:{pitch:.30, dist:3.05, alvo:[0, .38, 0], yaw:-.24}, temas:{pitch:1.02, dist:3.0, alvo:[0, 0, 0], yaw:0}};
-    let gl, tela, caixa, rotulos, prog, progLinha, bufs = {}, itens = [], N = 0, A, B, luzA, luzB, quente, seed;
-    let arranjo = "radar", inicio = -1e9, quadro = null, visivel = false, linhas = {a:null, b:null}, etiquetas = [], alvos = [];
-    let cam = {...VISTA.radar, alvo:[...VISTA.radar.alvo]}, giroMao = 0, inercia = 0, mira = [0, 0], miraAlvo = [0, 0], mvp = new Float32Array(16), halo = 0, haloAlvo = 0;
-    let feixe = 0, ultimo = 0, cores = {}, dica, foco = -1, aoEscolher = () => {}, deslocar = [0, 0], regiao = null, distReal = 0, extensao = {temas:[2.8, 2]}, ligado = false, dados = null, observador, acesosAgora = null, recorte = null, aoAgrupar = () => {};
+/* Modelos: as formas do Campo. Cada função recebe a edição e o recorte aceso e devolve peças com volume.
+   Uma peça sempre corresponde a um dado; o que não tem quantidade é base, coluna ou estante e não responde ao cursor. */
+const Modelos = (() => {
+    const AREAS = ["legislativo", "executivo", "judiciario", "carf"], NOMES = {executivo:"Executivo", legislativo:"Legislativo", judiciario:"Judiciário", carf:"CARF"};
+    const num = n => n.toLocaleString("pt-BR"), quantos = (n, um, varios) => num(n) + " " + (n === 1 ? um : varios), TAU = Math.PI * 2;
+    const cssDe = c => `rgb(${c.map(x => Math.round(x * 255)).join(" ")})`, misto = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
+    const ir = (pagina, params) => () => { location.hash = destino(pagina, params); };
+    const sorte = t => { let h = 2166136261; for (const ch of String(t)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); h = Math.imul(h ^ (h >>> 15), 2246822507); return ((h ^ (h >>> 13)) >>> 0) / 4294967296; };
+    const agruparPor = (lista, chave) => { const m = new Map(); for (const r of lista) { const k = chave(r); if (k == null) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(r); } return m; };
+        const roda = (r, y) => Array.from({length:16}, (_, i) => [Math.cos(i / 16 * TAU) * r, 0, Math.sin(i / 16 * TAU) * r]).concat([[0, y, 0], [r * .7, y * .6, 0], [-r * .7, y * .6, 0]]);
+    const mes = new Intl.DateTimeFormat("pt-BR", {month:"short", timeZone:"UTC"}), mesLongo = new Intl.DateTimeFormat("pt-BR", {month:"long", timeZone:"UTC"}), semana = new Intl.DateTimeFormat("pt-BR", {weekday:"long", timeZone:"UTC"});
+    const utc = d => new Date(d + "T00:00:00Z"), somar = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 
-    const sorteio = texto => {
-        let h = 2166136261;
-        for (const ch of texto) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-        h = Math.imul(h ^ (h >>> 15), 2246822507);
-        return ((h ^ (h >>> 13)) >>> 0) / 4294967296;
-    };
-    const curva = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const etapa = (s, agora) => reduzir.matches ? 1 : curva(Math.min(1, Math.max(0, ((agora - inicio) / DURACAO * 1.45 - s * .45))));
+    // coluna de quantidade: a parte acesa é o recorte; o resto da altura mostra o total
+    function coluna({chave, malha, base, meia, altura, total, aceso, cor, apagado, dica, acao, ordem, raio, brilho = .12}) {
+        const luz = total ? altura * aceso / total : 0, sobra = altura - luz, P = [];
+        const poe = (sufixo, y, h, c, extra) => { const [mx, mz] = meia, pos = malha === "setor" ? [base[0], y + h / 2, base[1]] : [base[0], y + h / 2, base[1]]; P.push({chave:chave + sufixo, malha, pos, meia:[mx, Math.max(.0006, h / 2), mz], raio, cor:c, dica, acao, ordem, ...extra}); };
+        poe("a", 0, luz, cor, {brilho:luz ? brilho : 0, metal:.25});
+        poe("b", luz + (luz && sobra ? .004 : 0), Math.max(.0008, sobra - (luz && sobra ? .004 : 0)), apagado, {metal:.35});
+        return P;
+    }
+    const registrosDas = d => d.registros.filter(r => AREAS.includes(r.area));
+    const acesosDe = (lista, acesos) => acesos ? lista.filter(r => acesos.has(r.id)).length : lista.length;
 
-    /* ---------- arranjos ---------- */
-    const diasAtras = d => Math.max(0, Math.round((Date.parse(dados.data) - Date.parse(d)) / 864e5));
-
-    function circulo(cx, cz, r, n = 96, y = 0) {
-        const v = [];
-        for (let i = 0; i < n; i++) for (const k of [i, i + 1]) v.push(cx + Math.sin(k / n * Math.PI * 2) * r, y, cz - Math.cos(k / n * Math.PI * 2) * r);
-        return v;
+    /* ---------- capa: radar, dias e temas ---------- */
+    const diaDe = (r, destacados) => (destacados.get(r.id) || r.data || "").slice(0, 10);
+    function pinos(c, topo) {      // destaque da edição: haste e luz sobre a coluna do dia
+        const P = [];
+        for (const m of c.marcadores) {
+            const t = topo.get(m.id); if (!t) continue; const h = .16 + .07 * (t.k % 3), [x, y, z] = t.p;
+            P.push({chave:"haste:" + m.id, malha:"cilindro", pos:[x, y + h / 2, z], meia:[.0032, h / 2, .0032], raio:.001, cor:c.cores.quente, brilho:.9, ordem:1.1},
+                {chave:"marca:" + m.id, malha:"esfera", pos:[x, y + h, z], meia:[.021, .021, .021], raio:.021, cor:c.cores.quente, brilho:1.5, halo:.34, ordem:1.25});
+        }
+        return P;
     }
 
-    function arranjoRadar() {
-        const P = new Float32Array(N * 3), L = [], R = [];
-        const raio = d => .09 + .87 * Math.sqrt(Math.min(21, d) / 21);
-        const marcados = AREAS.map((_, q) => itens.map((r, i) => i).filter(i => quente[i] && AREAS.indexOf(itens[i].area) === q));
-        itens.forEach((r, i) => {
-            const q = AREAS.indexOf(r.area), dia = r.data?.slice(0, 10);
-            const ordem = marcados[q].indexOf(i);
-            const ang = (q * 90 + (ordem >= 0 ? 90 * (ordem + 1) / (marcados[q].length + 1) : 3 + 84 * sorteio(r.id))) * Math.PI / 180;
-            const rr = dia ? raio(diasAtras(dia) + (ordem >= 0 ? .5 : sorteio("r" + r.id))) : 1.07 + .07 * sorteio("r" + r.id);
-            P.set([Math.sin(ang) * rr, (sorteio("y" + r.id) - .5) * .035, -Math.cos(ang) * rr], i * 3);
-        });
-        for (const d of [0, 7, 14, 21]) L.push(...circulo(0, 0, raio(d)));
-        L.push(0, 0, -.97, 0, 0, .97, -.97, 0, 0, .97, 0, 0);
+    function radar(c) {
+        const pecas = [], topo = new Map(), itens = registrosDas(c.dados), hoje = c.dados.data, G = Math.PI / 180, ANEL = [[.2, .4], [.445, .66], [.705, .93]];
+        const chave = r => { const d = diaDe(r, c.destacados); if (!d) return r.area + "|sem"; const n = Math.max(0, Math.round((Date.parse(hoje) - Date.parse(d)) / 864e5)); return n > 20 ? r.area + "|sem" : r.area + "|" + n; };
+        const grupos = agruparPor(itens, chave), maior = Math.max(...[...grupos].filter(([k]) => !k.endsWith("sem")).map(([, l]) => l.length)), altura = n => n ? .03 + .29 * Math.sqrt(n / maior) : .006;
         AREAS.forEach((a, q) => {
-            const g = (q * 90 + 45) * Math.PI / 180;
-            R.push({p:[Math.sin(g) * 1.24, 0, -Math.cos(g) * 1.24], nome:NOMES[a], conta:r => r.area === a});
-        });
-        for (const [d, t] of [[7, "1 semana"], [14, "2 semanas"], [21, "3 semanas"]]) R.push({p:[0, 0, raio(d)], nome:t, miudo:true});
-        return {P, L, R};
-    }
-
-    function arranjoDias() {
-        const P = new Float32Array(N * 3), L = [], R = [];
-        const dias = [], fim = itens.reduce((m, r) => r.data && r.data > m ? r.data.slice(0, 10) : m, dados.data);
-        for (let d = Date.parse(itens.reduce((m, r) => r.data && r.data < m ? r.data.slice(0, 10) : m, dados.data)); d <= Date.parse(fim) && dias.length < 40; d += 864e5) dias.push(new Date(d).toISOString().slice(0, 10));
-        const passo = 2.3 / (dias.length + 1), pilhas = new Map();
-        const X = d => d ? -1.15 + passo * (dias.indexOf(d) + 1.7) : -1.15 - passo * .4;
-        const largura = 4, fundo = 3;
-        const ordemItens = itens.map((r, i) => i).sort((a, b) => quente[a] - quente[b]);
-        for (const i of ordemItens) {
-            const r = itens[i], d = r.data?.slice(0, 10) || "", a = AREAS.indexOf(r.area), chave = d + a, n = pilhas.get(chave) || 0;
-            pilhas.set(chave, n + 1);
-            P.set([X(d) + (n % largura - (largura - 1) / 2) * passo * .17, .012 + Math.floor(n / (largura * fundo)) * .043, (a - 1.5) * .27 + (Math.floor(n / largura) % fundo - 1) * .055], i * 3);
-        }
-        const m = new Intl.DateTimeFormat("pt-BR", {month:"short", timeZone:"UTC"});
-        dias.forEach((d, k) => {
-            L.push(X(d), 0, -.56, X(d), 0, .56);
-            const seg = new Date(d + "T00:00:00Z").getUTCDay() === 1;
-            if (seg || k === dias.length - 1 && dias.length % 7 > 3) R.push({p:[X(d), 0, .74], nome:d.slice(8) + " " + m.format(new Date(d + "T00:00:00Z")).replace(".", ""), miudo:true});
-        });
-        R.push({p:[X(""), 0, .74], nome:"Sem data", miudo:true});
-        AREAS.forEach((a, k) => R.push({p:[1.27, 0, (k - 1.5) * .27], nome:NOMES[a], conta:r => r.area === a, lado:true}));
-        return {P, L, R};
-    }
-
-    function arranjoTemas() {
-        const P = new Float32Array(N * 3), L = [], R = [], grupos = new Map();
-        itens.forEach((r, i) => { const t = r.temas?.[0] || "Sem tema"; if (!grupos.has(t)) grupos.set(t, []); grupos.get(t).push(i); });
-        let lista = [...grupos].sort((a, b) => b[1].length - a[1].length);
-        const resto = lista.slice(9).flatMap(g => g[1]);
-        lista = lista.slice(0, 9);
-        if (resto.length) lista.push(["Outros temas", resto]);
-        const bolhas = lista.map(([nome, ids], k) => ({nome, ids, r:.0185 * Math.sqrt(ids.length) + .03, x:Math.sin(k * 2.4) * (.1 + k * .08) * 1.5, z:Math.cos(k * 2.4) * (.1 + k * .08)}));
-        for (let v = 0; v < 500; v++) {
-            for (const b of bolhas) { b.x *= .996; b.z *= .976; }
-            for (let i = 0; i < bolhas.length; i++) for (let j = i + 1; j < bolhas.length; j++) {
-                const a = bolhas[i], b = bolhas[j], dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz) || .001, min = a.r + b.r + .17;
-                if (d < min) { const f = (min - d) / d / 2; a.x -= dx * f; a.z -= dz * f; b.x += dx * f; b.z += dz * f; }
+            for (let n = 0; n < 21; n++) {
+                const lista = grupos.get(a + "|" + n) || [], s = Math.floor(n / 7), w = n % 7, d = somar(hoje, -n), ang = (q * 90 + 5 + 80 * (w + .5) / 7) * G, [r0, r1] = ANEL[s], aceso = acesosDe(lista, c.acesos);
+                const nome = NOMES[a] + ", " + data(d), ids = new Set(lista.map(r => r.id));
+                pecas.push(...coluna({chave:a + n, malha:"setor", base:[ang, (r0 + r1) / 2], meia:[(80 / 7 / 2 - .65) * G, (r1 - r0) / 2], raio:.009, altura:altura(lista.length), total:lista.length, aceso, cor:c.cores[a], apagado:c.cores.fundo(a), ordem:s * .22 + q * .06 + w * .03,
+                    dica:lista.length ? [quantos(lista.length, "registro", "registros") + " do " + NOMES[a], semana.format(utc(d)) + ", " + data(d) + (c.acesos && aceso !== lista.length ? ". " + num(aceso) + " neste recorte" : "")] : null, acao:lista.length ? () => c.agrupar({nome, ids, area:a, dia:d}) : null}));
+                lista.filter(r => c.destacados.has(r.id)).forEach((r, k, l) => { const desvio = (k - (l.length - 1) / 2) * 3.4 * G, rr = (r0 + r1) / 2; topo.set(r.id, {k:k + w, p:[Math.sin(ang + desvio) * rr, altura(lista.length), -Math.cos(ang + desvio) * rr]}); });
             }
-        }
-        const x0 = Math.min(...bolhas.map(b => b.x - b.r)), x1 = Math.max(...bolhas.map(b => b.x + b.r)), z0 = Math.min(...bolhas.map(b => b.z - b.r)), z1 = Math.max(...bolhas.map(b => b.z + b.r));
-        for (const b of bolhas) { b.x -= (x0 + x1) / 2; b.z -= (z0 + z1) / 2; }
-        extensao.temas = [x1 - x0, z1 - z0];
-        for (const b of bolhas) {
-            b.ids.sort((x, y) => quente[y] - quente[x]);
-            b.ids.forEach((i, k) => {
-                const g = k * 2.399963, rr = .0185 * Math.sqrt(k + .5);
-                P.set([b.x + Math.cos(g) * rr, 0, b.z + Math.sin(g) * rr], i * 3);
-            });
-            L.push(...circulo(b.x, b.z, b.r, 72));
-            const chaves = new Set(b.ids);
-            R.push({p:[b.x, 0, b.z + b.r + .035], nome:b.nome, conta:(r, i) => chaves.has(i)});
-        }
-        return {P, L, R};
+            const soltos = grupos.get(a + "|sem") || [];
+            if (soltos.length) pecas.push(...coluna({chave:a + "sem", malha:"setor", base:[(q * 90 + 45) * G, 1.035], meia:[40 * G, .022], raio:.006, altura:.03 + .05 * Math.sqrt(soltos.length / 260), total:soltos.length, aceso:acesosDe(soltos, c.acesos), cor:c.cores[a], apagado:c.cores.fundo(a), ordem:.8,
+                dica:[quantos(soltos.length, "registro", "registros") + " do " + NOMES[a] + " sem data recente", "Súmulas, cadastros e temas em aberto"], acao:() => c.agrupar({nome:NOMES[a] + ", sem data recente", ids:new Set(soltos.map(r => r.id)), area:a})}));
+        });
+        pecas.push({chave:"eixo", malha:"cilindro", pos:[0, .02, 0], meia:[.075, .02, .075], raio:.008, cor:c.cores.suave, metal:.9}, {chave:"eixo2", malha:"cilindro", pos:[0, .05, 0], meia:[.03, .014, .03], raio:.012, cor:c.cores.quente, brilho:.8});
+        pecas.push(...pinos(c, topo));
+        const rotulos = AREAS.map((a, q) => { const g = (q * 90 + 45) * G, l = itens.filter(r => r.area === a); return {orbita:.26, p:[Math.sin(g) * 1.22, 0, -Math.cos(g) * 1.22], nome:NOMES[a], n:acesosDe(l, c.acesos), cor:cssDe(c.cores[a]), chave:NOMES[a], acao:() => c.agrupar(c.selecao === NOMES[a] ? null : {nome:NOMES[a], ids:new Set(l.map(r => r.id)), area:a})}; });
+        for (const [k, t] of ["esta semana", "2 semanas", "3 semanas"].entries()) rotulos.push({p:[0, 0, ANEL[k][1] + .02], nome:t, miudo:true});
+        return {pecas, rotulos, varre:!c.quieto, altura:.5, vista:{yaw:.5, pitch:.62, alvo:[0, .08, 0]}, limites:roda(1.1, .4), piso:{limite:[0, 0, 1.25, 1.25], aneis:[.18, .4225, .6825, 1.075], desenho:1},
+            legenda:c.quieto ? [["Cada bloco é um dia"], ["Mais alto, mais registros"]] : [["Cada bloco é um dia. Mais alto, mais registros."]], resumo:"Radar em 3D: " + AREAS.map(a => NOMES[a] + ", " + quantos(acesosDe(itens.filter(r => r.area === a), c.acesos), "registro", "registros")).join("; ") + "."};
     }
 
-    /* ---------- WebGL ---------- */
-    const VS = `attribute vec3 a,b;attribute vec4 k;uniform mat4 m;uniform float t,s,sobe,feixe,radar;uniform mediump float h;uniform vec2 d;varying float luz,q,br;
-void main(){float e=clamp(t*1.45-k.z*.45,0.,1.);e=e<.5?4.*e*e*e:1.-pow(-2.*e+2.,3.)/2.;vec3 p=mix(a,b,e);luz=mix(k.x,k.y,e);q=k.w;
-p.y+=sin(e*3.14159)*(.1+.35*k.z)*step(.001,distance(a,b))+luz*sobe*(.7+.6*k.z);
-float g=atan(p.x,-p.z);float atras=mod(feixe-g,6.28318);br=radar*max(0.,1.-atras/1.5);
-gl_Position=m*vec4(p,1.);gl_Position.xy+=d*gl_Position.w;
-float tam=s*(.62+.5*luz+.35*br*(.3+luz))/gl_Position.w;float hh=h*luz;tam*=1.+hh*2.6;gl_PointSize=max(1.4,tam);}`;
-    const FS = `precision mediump float;varying float luz,q,br;uniform vec3 c0,c1,c2;uniform float h,soma;
-void main(){float r=length(gl_PointCoord-.5)*2.;float hh=h*luz;float n=1./(1.+hh*2.6);float miolo=1.-smoothstep(n*.72,n,r);float aura=hh*.34*pow(max(0.,1.-r),2.2);
-vec3 c=mix(c0,mix(c1,c2,q),luz);float al=(mix(.5,.95,luz)+.4*br)*miolo+aura;al=min(al,1.);if(al<.01)discard;gl_FragColor=vec4(c*al,al*soma);}`;
-    const VL = "attribute vec3 a;uniform mat4 m;uniform vec2 d;void main(){gl_Position=m*vec4(a,1.);gl_Position.xy+=d*gl_Position.w;}";
-    const FL = "precision mediump float;uniform vec4 c;void main(){gl_FragColor=vec4(c.rgb*c.a,c.a);}";
+    function dias(c) {
+        const itens = registrosDas(c.dados), pecas = [], topo = new Map(), rotulos = [], datas = itens.map(r => diaDe(r, c.destacados)).filter(Boolean).sort(), lista = [];
+        for (let d = datas[0]; d <= datas.at(-1) && lista.length < 40; d = somar(d, 1)) lista.push(d);
+        const grupos = agruparPor(itens, r => { const d = diaDe(r, c.destacados); return d ? d + r.area : null; }), maior = Math.max(...[...grupos.values()].map(l => l.length)), passo = 2.4 / lista.length, X = i => -1.2 + passo * (i + .5);
+        lista.forEach((d, i) => {
+            const fim = [0, 6].includes(utc(d).getUTCDay());
+            AREAS.forEach((a, k) => {
+                const l = grupos.get(d + a) || [], aceso = acesosDe(l, c.acesos), h = l.length ? .03 + .62 * Math.sqrt(l.length / maior) : .004, z = (k - 1.5) * .25;
+                pecas.push(...coluna({chave:d + a, malha:"caixa", base:[X(i), z], meia:[passo * .38, .085], raio:.009, altura:h, total:l.length, aceso, cor:c.cores[a], apagado:fim && !l.length ? misto(c.cores.apagado, c.cores.piso, .5) : c.cores.fundo(a), ordem:i / lista.length * .8 + k * .05,
+                    dica:l.length ? [quantos(l.length, "registro", "registros") + " do " + NOMES[a], semana.format(utc(d)) + ", " + data(d) + (c.acesos && aceso !== l.length ? ". " + num(aceso) + " neste recorte" : "")] : null, acao:l.length ? () => c.agrupar({nome:NOMES[a] + ", " + data(d), ids:new Set(l.map(r => r.id)), area:a, dia:d}) : null}));
+                l.filter(r => c.destacados.has(r.id)).forEach((r, j) => topo.set(r.id, {k:j + i, p:[X(i) + (j % 2 ? .02 : -.02), h, z + (j - .5) * .05]}));
+            });
+            if (utc(d).getUTCDay() === 1 || i === lista.length - 1) rotulos.push({p:[X(i), 0, .6], nome:d.slice(8) + " " + mes.format(utc(d)).replace(".", ""), miudo:true});
+        });
+        AREAS.forEach((a, k) => { const l = itens.filter(r => r.area === a); rotulos.push({p:[1.28, 0, (k - 1.5) * .25], nome:NOMES[a], n:acesosDe(l, c.acesos), lado:true, cor:cssDe(c.cores[a]), chave:NOMES[a], acao:() => c.agrupar(c.selecao === NOMES[a] ? null : {nome:NOMES[a], ids:new Set(l.map(r => r.id)), area:a})}); });
+        pecas.push(...pinos(c, topo));
+        return {pecas, rotulos, altura:.6, giro:.8, vista:{yaw:-.34, pitch:.46}, piso:{limite:[0, 0, 1.75, .95]}, legenda:[["Cada bloco é um dia. Mais alto, mais registros."]], resumo:"Barras por dia e por esfera, de " + data(lista[0]) + " a " + data(lista.at(-1)) + "."};
+    }
+
+    function temas(c) {
+        const itens = registrosDas(c.dados), grupos = agruparPor(itens, r => r.temas?.[0] || "Sem tema"), pecas = [], rotulos = [];
+        let lista = [...grupos].sort((a, b) => b[1].length - a[1].length); const resto = lista.slice(9).flatMap(g => g[1]); lista = lista.slice(0, 9); if (resto.length) lista.push(["Outros temas", resto]);
+        const maior = Math.max(...lista.map(g => g[1].length)), B = lista.map(([nome, l], k) => ({nome, l, r:.05 + .33 * Math.sqrt(l.length / maior), x:Math.sin(k * 2.4) * (.2 + k * .16), z:Math.cos(k * 2.4) * (.1 + k * .07)}));
+        for (let v = 0; v < 600; v++) { for (const b of B) { b.x *= .995; b.z *= .975; } for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) { const a = B[i], b = B[j], dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz) || .001, min = a.r + b.r + .075; if (d < min) { const f = (min - d) / d / 2; a.x -= dx * f; a.z -= dz * f; b.x += dx * f; b.z += dz * f; } } }
+        const x0 = Math.min(...B.map(b => b.x - b.r)), x1 = Math.max(...B.map(b => b.x + b.r)), z0 = Math.min(...B.map(b => b.z - b.r)), z1 = Math.max(...B.map(b => b.z + b.r)), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, A = .3, topo = new Map();
+        B.forEach((b, k) => {
+            const aceso = acesosDe(b.l, c.acesos), reforma = b.nome === "Reforma tributária"; b.x -= mx; b.z -= mz;
+            pecas.push(...coluna({chave:"t" + b.nome, malha:"cilindro", base:[b.x, b.z], meia:[b.r, b.r], raio:.014, altura:A, total:b.l.length, aceso, cor:reforma ? c.cores.quente : c.cores.marfim, apagado:c.cores.apagado, ordem:k * .08, brilho:reforma ? .2 : .06, dica:[b.nome + ": " + quantos(b.l.length, "registro", "registros"), c.acesos ? num(aceso) + " neste recorte" : ""], acao:() => c.agrupar(c.selecao === b.nome ? null : {nome:b.nome, ids:new Set(b.l.map(r => r.id)), tema:b.nome})}));
+            rotulos.push({p:[b.x, A + .01, b.z], nome:b.nome, n:aceso, chave:b.nome, acao:() => c.agrupar(c.selecao === b.nome ? null : {nome:b.nome, ids:new Set(b.l.map(r => r.id)), tema:b.nome})});
+            b.l.filter(r => c.destacados.has(r.id)).forEach((r, j, l) => { const g = j / l.length * TAU; topo.set(r.id, {k:j, p:[b.x + Math.sin(g) * b.r * .5, A, b.z + Math.cos(g) * b.r * .5]}); });
+        });
+        pecas.push(...pinos(c, topo));
+        return {pecas, rotulos, altura:.3, giro:1.1, vista:{yaw:.12, pitch:.78, alvo:[0, .1, 0]}, piso:{limite:[0, 0, (x1 - x0) * .75, (z1 - z0) * .95]}, legenda:[["Mais largo, mais registros. A parte acesa é o recorte."]], resumo:"Temas da edição: " + B.map(b => b.nome + ", " + num(b.l.length)).join("; ") + "."};
+    }
+
+    /* ---------- Legislativo: plenário em semicírculo, uma cadeira por matéria ---------- */
+    const ETAPAS = [["Nova proposta", ["Nova proposta"], "carf"], ["Em movimento", ["Movimentação", "Movimentação legislativa", undefined, null], "suave"], ["Parecer", ["Parecer apresentado", "Parecer aprovado", "Deliberação em comissão"], "legislativo"], ["Urgência", ["Urgência aprovada"], "judiciario"], ["Sanção ou lei", ["Enviado à sanção", "Virou lei"], "executivo"]];
+    function plenario(c) {
+        const etapaDe = r => { const k = ETAPAS.findIndex(e => e[1].includes(r.estagio)); return k < 0 ? 1 : k; }, materias = new Map();
+        for (const r of c.dados.registros) if (r.area === "legislativo") { const m = materias.get(r.titulo); if (!m) materias.set(r.titulo, {r, etapa:etapaDe(r), ids:[r.id]}); else { m.ids.push(r.id); if (etapaDe(r) > m.etapa || etapaDe(r) === m.etapa && (r.manchete && !m.r.manchete)) { m.r = r; m.etapa = etapaDe(r); } } }
+        const L = [...materias.values()].sort((a, b) => a.etapa - b.etapa || sorte(a.r.titulo) - sorte(b.r.titulo)), FILAS = 13, raios = Array.from({length:FILAS}, (_, k) => .36 + k * .062), soma = raios.reduce((a, b) => a + b, 0), lugares = [], pecas = [];
+        let faltam = L.length; raios.forEach((r, k) => { const n = k === FILAS - 1 ? faltam : Math.min(faltam, Math.round(L.length * r / soma)); faltam -= n; for (let i = 0; i < n; i++) lugares.push({r, k, a:-Math.PI / 2 + Math.PI * (i + .5) / n}); });
+        lugares.sort((x, y) => x.a - y.a || x.r - y.r);
+        raios.forEach((r, k) => { const y = .012 + k * .021; for (let s = 0; s < 6; s++) pecas.push({chave:"d" + k + "-" + s, malha:"setor", pos:[-Math.PI / 2 + Math.PI * (s + .5) / 6, y / 2, r], meia:[Math.PI / 12, y / 2, .031], raio:.002, cor:c.cores.piso, metal:.15, ordem:k * .03}); });
+        const contas = ETAPAS.map(() => [0, 0, 0]);
+        L.forEach((m, i) => {
+            const s = lugares[i], aceso = !c.acesos || m.ids.some(id => c.acesos.has(id)), y = .012 + s.k * .021, alto = .014 + m.etapa * .0045, cor = c.cores[ETAPAS[m.etapa][2]]; contas[m.etapa][0]++; contas[m.etapa][1] += s.a; contas[m.etapa][2] += aceso ? 1 : 0;
+            pecas.push({chave:"m" + m.r.titulo, malha:"caixa", pos:[Math.sin(s.a) * s.r, y + alto, -Math.cos(s.a) * s.r], meia:[Math.min(.021, .19 * Math.PI * s.r / 40 + .008), alto, .017], raio:.006, ry:-s.a, cor:aceso ? cor : c.cores.apagado, brilho:aceso ? .1 + m.etapa * .05 : 0, metal:.2, cai:true, ordem:.2 + (s.a + Math.PI / 2) / Math.PI * .8, dica:[m.r.manchete || m.r.titulo, [m.r.titulo, m.r.estagio || "Sem etapa informada"].filter(t => t !== m.r.manchete).join(" · ")], acao:() => c.escolher(m.r)});
+        });
+        pecas.push({chave:"mesa", malha:"caixa", pos:[0, .035, .12], meia:[.2, .035, .035], raio:.01, cor:c.cores.suave, metal:.5}, {chave:"tribuna", malha:"caixa", pos:[0, .045, -.03], meia:[.045, .045, .03], raio:.01, cor:c.cores.marfim, metal:.3});
+        const rotulos = ETAPAS.map((e, k) => { const [n, a, luz] = contas[k]; if (!n) return null; const g = a / n, x = Math.sin(g); return {p:k === 4 ? [1.18, .03, .06] : [x * 1.18, k === 3 ? .4 : .33, -Math.cos(g) * 1.18], lado:x > .6, esquerda:x < -.6, acima:Math.abs(x) <= .6, nome:e[0], n:luz, cor:cssDe(c.cores[e[2]])}; }).filter(Boolean);
+        return {pecas, rotulos, altura:.3, giro:.7, vista:{yaw:0, pitch:.62, alvo:[0, .08, -.45]}, piso:{limite:[0, -.45, 1.5, 1.15]}, legenda:[["Cada cadeira é uma proposta. Clique para abrir."]], resumo:"Plenário com " + quantos(L.length, "proposta", "propostas") + ": " + ETAPAS.map((e, k) => e[0] + ", " + num(contas[k][0])).join("; ") + "."};
+    }
+
+    /* ---------- Executivo: pilhas de atos, uma folha por ato ---------- */
+    function pilhas(c) {
+        const itens = c.dados.registros.filter(r => r.area === "executivo"), G = [...agruparPor(itens, r => r.especie || "Outros")].sort((a, b) => b[1].length - a[1].length), principais = G.slice(0, 7), resto = G.slice(7).flatMap(g => g[1]);
+        if (resto.length) principais.push(["Outros atos", resto]);
+        const POR = 56, ESP = .0115, pecas = [], rotulos = []; let x = 0; const centros = [];
+        principais.forEach(([nome, l], g) => {
+            const n = Math.ceil(l.length / POR), colunas = Math.ceil(n / 2), x0 = x, acao = nome === "Outros atos" ? null : ir("executivo", {especie:nome}), ordenada = [...l].sort((a, b) => Number(!c.acesos || c.acesos.has(a.id)) - Number(!c.acesos || c.acesos.has(b.id))), aceso = acesosDe(l, c.acesos);
+            pecas.push({chave:"p" + nome, malha:"caixa", pos:[x0 + (colunas * .2 - .02) / 2, .006, 0], meia:[colunas * .1 + .012, .006, .27], raio:.004, cor:c.cores.piso, ordem:g * .08});
+            ordenada.forEach((r, i) => {
+                const p = Math.floor(i / POR), k = i % POR, luz = !c.acesos || c.acesos.has(r.id), px = x0 + .09 + Math.floor(p / 2) * .2, pz = n === 1 ? 0 : p % 2 ? -.125 : .125, quente = c.destacados.has(r.id);
+                pecas.push({chave:"f" + r.id, malha:"folha", pos:[px + (sorte(r.id) - .5) * .008, .013 + ESP * (k + .5), pz + (sorte("z" + r.id) - .5) * .008], meia:[.078, ESP * .42, .105], raio:.0018, ry:(sorte("g" + r.id) - .5) * .08, cor:quente ? c.cores.quente : luz ? misto(c.cores.papel, c.cores.executivo, sorte("c" + r.id) * .22) : c.cores.apagado, brilho:quente ? .5 : 0, cai:true, ordem:g * .07 + k / POR * .7,
+                    dica:[nome + ": " + quantos(l.length, "ato", "atos"), quente ? r.manchete || r.titulo : (c.acesos && aceso !== l.length ? num(aceso) + " no filtro. " : "") + (acao ? "Clique para filtrar" : "")], acao:quente ? () => c.escolher(r) : acao});
+            });
+            centros.push([nome, x0 + (colunas * .2 - .02) / 2, aceso, acao, Math.min(l.length, POR) * ESP]); x += colunas * .2 + .075;
+        });
+        const meio = (x - .095) / 2; for (const p of pecas) p.pos[0] -= meio;
+        for (const [nome, cx, n, acao] of centros) rotulos.push({p:[cx - meio, 0, .4], nome, n, acao});
+        return {pecas, rotulos, altura:.7, giro:.85, vista:{yaw:-.3, pitch:.42, alvo:[0, .2, 0]}, piso:{limite:[0, 0, meio * 1.5, .9]}, legenda:[["Cada folha é um ato. Clique numa pilha para filtrar."]], resumo:"Atos do Executivo por espécie: " + principais.map(([n, l]) => n + ", " + num(l.length)).join("; ") + "."};
+    }
+
+    /* ---------- Judiciário: pórtico em que cada coluna é um tributo ---------- */
+    function portico(c) {
+        const todos = [...(c.dados.recursos_tributarios || [])], porTributo = new Map(); for (const r of todos) for (const t of new Set(r.tributos || [])) { if (!porTributo.has(t)) porTributo.set(t, []); porTributo.get(t).push(r); }
+        const T = [...porTributo].filter(([t]) => t !== "Tributos em geral").sort((a, b) => b[1].length - a[1].length).slice(0, 8), maior = T[0]?.[1].length || 1, A = .62, larg = 2.24, pecas = [], rotulos = [], X = i => -larg / 2 + larg * (i + .5) / T.length;
+        [[1.24, .33], [1.2, .285], [1.16, .24]].forEach(([mx, mz], k) => pecas.push({chave:"g" + k, malha:"caixa", pos:[0, .016 + k * .032, 0], meia:[mx, .016, mz], raio:.004, cor:c.cores.piso, metal:.1, ordem:k * .06}));
+        const Y = .096;
+        T.forEach(([t, l], i) => {
+            const x = X(i), luz = l.filter(r => !c.acesos || c.acesos.has(r.id)), stf = luz.filter(r => r.orgao === "STF").length, stj = luz.length - stf, dica = [t + ": " + quantos(l.length, "processo", "processos"), num(l.filter(r => r.orgao === "STF").length) + " no STF e " + num(l.filter(r => r.orgao === "STJ").length) + " no STJ. Clique para filtrar"], acao = ir("judiciario", {visao:"recursos", tributo_judicial:t}), H = A - .06, hf = H * stf / maior, hj = H * stj / maior;
+            pecas.push({chave:"b" + i, malha:"cilindro", pos:[x, Y + .015, 0], meia:[.088, .015, .088], raio:.006, cor:c.cores.suave, metal:.3, dica, acao, ordem:.2 + i * .05}, {chave:"c" + i, malha:"caixa", pos:[x, Y + A - .012, 0], meia:[.1, .014, .1], raio:.005, cor:c.cores.suave, metal:.3, dica, acao, ordem:.5 + i * .05});
+            const parte = (k, y, h, cor, brilho) => pecas.push({chave:"s" + t + k, malha:"cilindro", pos:[x, Y + .03 + y + h / 2, 0], meia:[.066, Math.max(.0005, h / 2), .066], raio:.003, cor, brilho, metal:.22, dica, acao, ordem:.3 + i * .06});
+            parte("f", 0, hf, c.cores.judiciario, .16); parte("j", hf, hj, c.cores.carf, .16); parte("v", hf + hj, H - hf - hj, c.cores.apagado, 0);
+            rotulos.push({p:[x, 0, .43], nome:t.replace("Contribuição previdenciária", "Previd.").replace("Contribuições", "Contrib."), n:luz.length, acao});
+        });
+        const Z = Y + A; pecas.push({chave:"arq", malha:"caixa", pos:[0, Z + .035, 0], meia:[1.17, .035, .125], raio:.006, cor:c.cores.suave, metal:.25, ordem:.8});
+        for (let k = 0; k < 6; k++) pecas.push({chave:"fr" + k, malha:"caixa", pos:[0, Z + .086 + k * .031, 0], meia:[1.2 - k * .2, .0155, .135 - k * .004], raio:.004, cor:misto(c.cores.suave, c.cores.apagado, k / 8), metal:.25, ordem:.86 + k * .04});
+        return {pecas, rotulos, altura:.95, giro:.75, vista:{yaw:.36, pitch:.24, alvo:[0, .36, 0]}, piso:{limite:[0, 0, 1.7, 1]}, legenda:[["STF", cssDe(c.cores.judiciario)], ["STJ", cssDe(c.cores.carf)], ["Clique numa coluna para filtrar."]], resumo:"Processos por tributo: " + T.map(([t, l]) => t + ", " + num(l.length)).join("; ") + "."};
+    }
+
+    /* ---------- CARF: arquivo de turmas, uma pasta por decisão ---------- */
+    const DESFECHOS = [["Provido", "executivo"], ["Provido em parte", "judiciario"], ["Negado", "legislativo"]];
+    function arquivo(c) {
+        const itens = c.dados.registros.filter(r => r.area === "carf" && r.especie !== "Súmula"), pecas = [], rotulos = [], SECOES = ["Primeira", "Segunda", "Terceira"], ESP = .0088, contas = new Map();
+        const turmas = [...agruparPor(itens, r => r.orgao)].map(([orgao, l]) => ({orgao, l, s:SECOES.findIndex(s => orgao?.includes(s + " Seção"))})), cs = turmas.filter(t => t.s >= 0), outras = turmas.filter(t => t.s < 0).sort((a, b) => b.l.length - a.l.length);
+        const ordemDe = r => { const k = DESFECHOS.findIndex(d => d[0] === resultadoCarf(r)); return k < 0 ? 3 : k; };
+        let larg = 0; const filas = SECOES.map((_, s) => cs.filter(t => t.s === s).sort((a, b) => b.l.length - a.l.length)); if (outras.length) filas.push(outras.slice(0, 10));
+        filas.forEach((fila, s) => {
+            larg = Math.max(larg, fila.length);
+            fila.forEach((t, i) => {
+                const x = i * .186, z = (s - (filas.length - 1) / 2) * .33, l = [...t.l].sort((a, b) => ordemDe(a) - ordemDe(b) || sorte(a.id) - sorte(b.id)), n = DESFECHOS.map((_, k) => l.filter(r => ordemDe(r) === k).length), nome = t.orgao || "Turma não informada";
+                pecas.push({chave:"q" + nome, malha:"caixa", pos:[x, .005, z], meia:[.084, .005, .124], raio:.003, cor:c.cores.piso, ordem:i * .04});
+                l.forEach((r, k) => {
+                    const d = ordemDe(r), luz = !c.acesos || c.acesos.has(r.id); if (luz) contas.set(d, (contas.get(d) || 0) + 1);
+                    pecas.push({chave:"d" + r.id, malha:"folha", pos:[x + (sorte(r.id) - .5) * .009, .012 + ESP * (k + .5), z + (sorte("z" + r.id) - .5) * .009], meia:[.07, ESP * .41, .105], raio:.0016, ry:(sorte("g" + r.id) - .5) * .05, cor:luz ? misto(d < 3 ? c.cores[DESFECHOS[d][1]] : c.cores.suave, c.cores.marfim, sorte("m" + r.id) * .22) : c.cores.apagado, brilho:luz && d < 3 ? .06 : 0, cai:true, ordem:i * .05 + s * .06 + k / 90 * .6,
+                        dica:[nome, quantos(l.length, "decisão", "decisões") + ": " + n[0] + " com provimento, " + n[1] + " em parte, " + n[2] + " sem provimento"], acao:ir("carf", {orgao:nome, ...(d < 3 ? {resultado_carf:DESFECHOS[d][0]} : {})})});
+                });
+            });
+            rotulos.push({p:[(fila.length - 1) * .186 + .13, .03, (s - (filas.length - 1) / 2) * .33], nome:s < 3 ? (s + 1) + "ª Seção" : "Outros órgãos", n:fila.flatMap(t => t.l).filter(r => !c.acesos || c.acesos.has(r.id)).length, lado:true});
+        });
+        const meio = (larg - 1) * .186 / 2; for (const p of pecas) p.pos[0] -= meio; for (const r of rotulos) r.p[0] -= meio;
+        const fz = (filas.length - 1) * .165 + .14;
+        return {pecas, rotulos, altura:.7, giro:.9, vista:{yaw:.3, pitch:.44, alvo:[0, .15, 0]}, piso:{limite:[0, 0, meio * 1.6, fz * 1.6]}, legenda:[...DESFECHOS.map(([n, k], i) => [n + " " + num(contas.get(i) || 0), cssDe(c.cores[k])]), ["Outro desfecho " + num(contas.get(3) || 0), cssDe(c.cores.suave)]], resumo:quantos(itens.length, "decisão", "decisões") + " do CARF por turma e por desfecho do recurso."};
+    }
+
+    /* ---------- Calendário: quatro meses em placas, cada bloco é um dia ---------- */
+    function calendario(c) {
+        const hoje = c.hoje, eventos = agruparPor(c.eventos.filter(r => r.data >= hoje), r => r.data.slice(0, 10)), pecas = [], rotulos = [], L = .083, meses = [], A0 = utc(hoje.slice(0, 7) + "-01"); let maior = 1; for (const l of eventos.values()) maior = Math.max(maior, l.length);
+        for (let k = 0; k < 4; k++) meses.push(new Date(Date.UTC(A0.getUTCFullYear(), A0.getUTCMonth() + k, 1)).toISOString().slice(0, 7));
+        const larg = 7 * L, vao = .15, total = 4 * larg + 3 * vao; let n = 0;
+        meses.forEach((m, k) => {
+            const x0 = -total / 2 + k * (larg + vao), prim = utc(m + "-01").getUTCDay(), qtd = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5), 0)).getUTCDate();
+            pecas.push({chave:"placa" + m, malha:"caixa", pos:[x0 + larg / 2, .008, 0], meia:[larg / 2 + .02, .008, 3 * L + .02], raio:.006, cor:c.cores.piso, metal:.15, ordem:k * .1}); let noMes = 0;
+            for (let d = 1; d <= qtd; d++) {
+                const dia = m + "-" + String(d).padStart(2, "0"), l = eventos.get(dia) || [], pos = prim + d - 1, x = x0 + (pos % 7 + .5) * L, z = (Math.floor(pos / 7) - 2.5) * L, passado = dia < hoje, ehHoje = dia === hoje; noMes += l.length;
+                const lei = l.some(r => marcoLegal(r)), area = l[0]?.area, h = l.length ? .035 + .2 * Math.sqrt(l.length / maior) : .006, cor = l.length ? lei ? c.cores.quente : c.cores[AREAS.includes(area) ? area : "judiciario"] : ehHoje ? c.cores.marfim : passado ? misto(c.cores.apagado, c.cores.piso, .6) : c.cores.apagado;
+                pecas.push({chave:dia, malha:"caixa", pos:[x, .017 + h / 2, z], meia:[L * .42, h / 2, L * .42], raio:.006, cor, brilho:l.length ? .18 : ehHoje ? .5 : 0, metal:.2, ordem:k * .16 + d / 31 * .3,
+                    dica:l.length ? [l[0].titulo + (l.length > 1 ? " e mais " + (l.length - 1) : ""), semana.format(utc(dia)) + ", " + data(dia)] : ehHoje ? ["Hoje", data(dia)] : null, acao:l.length ? ir("calendario", {mes:m, dia}) : null});
+            }
+            n += noMes; rotulos.push({p:[x0 + larg / 2, 0, 3 * L + .11], nome:mesLongo.format(utc(m + "-15")), n:noMes, acao:ir("calendario", {mes:m})});
+        });
+        return {pecas, rotulos, altura:.4, giro:.8, vista:{yaw:.12, pitch:.66, alvo:[0, .05, 0]}, piso:{limite:[0, 0, total * .75, .8]}, legenda:[["Mudança na lei", cssDe(c.cores.quente)], ["Legislativo", cssDe(c.cores.legislativo)], ["Judiciário", cssDe(c.cores.judiciario)], ["Clique no dia para ver."]], resumo:quantos(n, "compromisso", "compromissos") + " nos próximos quatro meses."};
+    }
+
+    /* ---------- Reforma: a descida do ICMS e do ISS, ano a ano ---------- */
+    function escada(c) {
+        const r = c.dados.reforma, serie = r.icms_iss.serie, pecas = [], rotulos = [], A = .62, W = .3, meio = (serie.length - 1) * W / 2, FASES = {teste:c.cores.suave, cbs:c.cores.judiciario, transicao:c.cores.legislativo, pleno:c.cores.executivo}, anoHoje = c.hoje.slice(0, 4);
+        serie.forEach(([ano, v], i) => {
+            const x = i * W - meio, h = A * v / 100, fase = r.fases.find(f => f.inicio <= ano + "-12-31" && (!f.fim || f.fim >= ano + "-12-31")), marcos = r.marcos.filter(m => m.data?.slice(0, 4) === ano), abrir = marcos.length ? ir("reforma", {marco:marcos[0].id}) : ir("reforma", {fase:fase?.id});
+            const dica = [ano + ": ICMS e ISS a " + v + "% das alíquotas de hoje", (fase?.nome || "") + (marcos.length ? ". " + quantos(marcos.length, "marco", "marcos") + ", clique para ver" : "")];
+            pecas.push({chave:"base" + ano, malha:"caixa", pos:[x, .011, .02], meia:[W * .47, .011, .33], raio:.005, cor:misto(FASES[fase?.id] || c.cores.suave, c.cores.piso, .68), dica, acao:abrir, ordem:i * .05},
+                {chave:"resta" + ano, malha:"caixa", pos:[x, .024 + h / 2, -.08], meia:[W * .38, Math.max(.0006, h / 2), .15], raio:.014, cor:ano === anoHoje ? c.cores.marfim : misto(c.cores.marfim, FASES[fase?.id] || c.cores.suave, .55), brilho:.08, metal:.3, dica, acao:abrir, ordem:.15 + i * .08},
+                ...(v === 100 ? [] : [{chave:"saiu" + ano, malha:"caixa", pos:[x, .024 + h + Math.max(.001, A - h) / 2 + .003, -.08], meia:[W * .38, Math.max(.0006, (A - h) / 2 - .003), .15], raio:.014, cor:c.cores.apagado, metal:.55, dica:v < 100 ? [ano + ": " + (100 - v) + "% do ICMS e do ISS já saíram", "O IBS ocupa esse espaço"] : dica, acao:abrir, ordem:.3 + i * .08}]));
+            marcos.slice(0, 8).forEach((m, k) => pecas.push({chave:"marco" + m.id, malha:"esfera", pos:[x - W * .3 + (k % 4) * W * .2, .044, .19 + Math.floor(k / 4) * .07], meia:[.021, .021, .021], raio:.021, cor:m.momento === "passado" ? c.cores.suave : c.cores.quente, brilho:m.momento === "passado" ? 0 : .8, metal:.3, cai:true, ordem:.6 + i * .08 + k * .02, dica:[m.titulo, periodoDoMarco(m)], acao:ir("reforma", {marco:m.id})}));
+            rotulos.push({p:[x, 0, .46], nome:ano, n:v + "%", acao:abrir});
+        });
+        const hx = (Date.parse(c.hoje) - Date.parse(anoHoje + "-01-01")) / 864e5 / 365 - .5, x = (serie.findIndex(s => s[0] === anoHoje) + hx) * W - meio;
+        pecas.push({chave:"hoje", malha:"cilindro", pos:[x, .4, .12], meia:[.0045, .4, .0045], raio:.001, cor:c.cores.quente, brilho:1.2, ordem:1.1}, {chave:"marca:hoje", malha:"esfera", pos:[x, .81, .12], meia:[.02, .02, .02], raio:.02, cor:c.cores.quente, brilho:1.5, halo:.28, ordem:1.2}); rotulos.push({p:[x, .9, .12], nome:"Hoje", miudo:true, acima:true});
+        return {pecas, rotulos, altura:.7, giro:.8, vista:{yaw:-.38, pitch:.4, alvo:[0, .22, 0]}, piso:{limite:[0, 0, meio * 1.6, .95]}, legenda:[["O bloco claro é o que resta do ICMS e do ISS. Cada esfera é um marco."]], resumo:"Quanto resta do ICMS e do ISS: " + serie.map(([a, v]) => a + ", " + v + "%").join("; ") + "."};
+    }
+
+    /* ---------- Teses: balança entre contribuinte e Fisco ---------- */
+    function balanca(c) {
+        const T = [...(c.dados.teses?.superiores || []), ...(c.dados.teses?.carf || [])], G = {contribuinte:T.filter(t => ladoDaTese(t).lado === "contribuinte"), fisco:T.filter(t => ladoDaTese(t).lado === "fisco"), aberto:T.filter(t => !["contribuinte", "fisco"].includes(ladoDaTese(t).lado))}, a = G.contribuinte.length, b = G.fisco.length, giro = Math.max(-.24, Math.min(.24, (a - b) / Math.max(1, a + b) * 1.4)), pecas = [], rotulos = [], Y = .92, B = .74;
+        const metal = {metal:.9, cor:c.cores.suave};
+        pecas.push({chave:"pe", malha:"cilindro", pos:[0, .02, 0], meia:[.2, .02, .2], raio:.01, ...metal}, {chave:"pe2", malha:"cilindro", pos:[0, .055, 0], meia:[.1, .016, .1], raio:.01, ...metal}, {chave:"haste", malha:"cilindro", pos:[0, Y / 2, 0], meia:[.021, Y / 2, .021], raio:.006, ...metal, ordem:.1}, {chave:"braco", malha:"caixa", pos:[0, Y, 0], meia:[B, .017, .02], raio:.01, rz:giro, metal:.9, cor:c.cores.marfim, ordem:.3}, {chave:"topo", malha:"esfera", pos:[0, Y + .05, 0], meia:[.036, .036, .036], raio:.036, cor:c.cores.quente, brilho:.5, metal:.3, ordem:.35});
+        const lado = (s, lista, nome, cor, filtro) => {
+            const x = s * B * Math.cos(giro), y = Y + s * B * Math.sin(giro), py = y - .56, POR = 14, dica = [quantos(lista.length, "tese", "teses") + " a favor do " + nome, "Pela classificação do Radar, com parte automática"], acao = ir("teses", {aba:"carf", filtro});
+            for (const [dx, dz] of [[-.2, 0], [.1, .173], [.1, -.173]]) {      // três tirantes do prato até o braço
+                const H = y - py - .012, comp = Math.hypot(.2, H), ang = Math.asin(.2 / comp);
+                pecas.push({chave:"fio" + s + dx + dz, malha:"cilindro", pos:[x + dx / 2, py + .006 + H / 2, dz / 2], meia:[.0042, comp / 2, .0042], raio:.001, rz:ang, ry:Math.atan2(-dz, dx), ...metal, ordem:.42});
+            }
+            pecas.push({chave:"prato" + s, malha:"cilindro", pos:[x, py, 0], meia:[.23, .014, .23], raio:.012, metal:.8, cor:c.cores.suave, dica, acao, ordem:.45});
+            lista.forEach((t, i) => { const fila = Math.floor(i / 6), q = i % 6, vira = fila % 2; pecas.push({chave:t.id, malha:"caixa", pos:[x + (vira ? (q % 2 - .5) * .13 : (q % 3 - 1) * .088), py + .014 + .017 + fila * .034, vira ? (q % 3 - 1) * .088 : (q % 2 - .5) * .13], meia:[.04, .0155, .058], raio:.006, ry:vira ? Math.PI / 2 : 0, cor, brilho:.14, metal:.55, cai:true, ordem:.55 + i * .012, dica:[(t.titulo || "") + ": " + (t.tese || t.questao || ""), "A favor do " + nome], acao:ir("teses", {...(t.tribunal === "CARF" ? {aba:"carf"} : {}), tese:t.id})}); });
+            rotulos.push({acima:true, p:[x, py + .05 + Math.ceil(lista.length / 6) * .034, 0], nome:nome === "Fisco" ? "Fisco" : "Contribuinte", n:lista.length, cor:cssDe(cor), acao});
+        };
+        lado(-1, G.contribuinte, "contribuinte", c.cores.executivo, "contribuinte"); lado(1, G.fisco, "Fisco", c.cores.judiciario, "fisco");
+        G.aberto.forEach((t, i) => { const g = i * 2.39996, r = .27 + .031 * Math.sqrt(i), x = Math.cos(g) * r * 1.55, z = Math.sin(g) * r * .8; pecas.push({chave:t.id, malha:"caixa", pos:[x, .011, z], meia:[.024, .011, .034], raio:.005, ry:g, cor:c.cores.apagado, metal:.4, cai:true, ordem:.3 + i * .004, dica:[(t.titulo || "") + ": " + (t.tese || t.questao || ""), "Ainda sem lado definido"], acao:ir("teses", {...(t.tribunal === "CARF" ? {aba:"carf"} : {}), tese:t.id})}); });
+        rotulos.push({p:[0, 0, .66], nome:"Sem lado definido", n:G.aberto.length});
+        return {pecas, rotulos, altura:1, giro:.8, vista:{yaw:.26, pitch:.24, alvo:[0, .4, 0]}, piso:{limite:[0, 0, 1.5, 1.15]}, legenda:[["Cada barra é uma tese ou súmula. A classificação tem parte automática."]], resumo:num(a) + " teses a favor do contribuinte, " + num(b) + " a favor do Fisco e " + num(G.aberto.length) + " sem lado definido."};
+    }
+
+    /* ---------- Produtos: pátio com os 96 capítulos da NCM ---------- */
+    function patio(c) {
+        const cap = new Map(); for (const r of c.dados.registros) for (const k of new Set((r.ncm || []).map(n => n.slice(0, 2)))) { if (!cap.has(k)) cap.set(k, []); cap.get(k).push(r); }
+        const meus = c.meus || new Set(), pecas = [], rotulos = [], COL = 16, dx = .152, dz = .2, X = i => (i % COL - (COL - 1) / 2) * dx, Z = i => (Math.floor(i / COL) - 2.5) * dz, tons = [c.cores.executivo, c.cores.carf, c.cores.judiciario, c.cores.marfim];
+        for (let i = 0; i < 96; i++) {
+            const k = String(i + 1).padStart(2, "0"), l = cap.get(k) || [], meu = meus.has(k), nome = "Capítulo " + (i + 1) + (c.nomeDoCapitulo(k) ? ": " + c.nomeDoCapitulo(k) : ""), dica = [nome, l.length ? quantos(l.length, "ato cita", "atos citam") + " este capítulo" + (meu ? ". É seu" : "") : meu ? "É seu. Nenhum ato nesta edição" : "Nenhum ato nesta edição"], acao = l.length ? () => c.abrirCapitulo(k) : null;
+            pecas.push({chave:"vaga" + k, malha:"caixa", pos:[X(i), .003, Z(i)], meia:[.066, .003, .085], raio:.002, cor:meu ? c.cores.quente : c.cores.apagado, brilho:meu ? .5 : 0, dica, acao, ordem:i / 96 * .5});
+            l.forEach((r, n) => { const luz = !c.acesos || c.acesos.has(r.id); pecas.push({chave:"k" + k + r.id, malha:"caixa", pos:[X(i) + (sorte(r.id + k) - .5) * .004, .008 + .0215 + n * .044, Z(i)], meia:[.058, .0205, .078], raio:.0045, cor:meu ? c.cores.quente : luz ? misto(tons[Math.floor(sorte(r.id) * 4)], c.cores.apagado, .12) : c.cores.apagado, brilho:meu ? .35 : .05, metal:.35, cai:true, ordem:.3 + i / 96 * .4 + n * .02, dica, acao}); });
+        }
+        const maiores = [...cap].sort((a, b) => b[1].length - a[1].length).slice(0, 4);
+        for (const [k, l] of maiores) { const i = Number(k) - 1; rotulos.push({acima:true, p:[X(i), .05 + l.length * .044, Z(i)], nome:"Cap. " + Number(k), n:l.length, acao:() => c.abrirCapitulo(k)}); }
+        const alto = .05 + .044 * (maiores[0]?.[1].length || 1);
+        return {pecas, rotulos, altura:alto, giro:.9, vista:{yaw:.26, pitch:.5, alvo:[0, .1, 0]}, piso:{limite:[0, 0, 1.7, 1.05]}, legenda:[["Cada vaga é um capítulo da NCM. Cada caixa é um ato que cita o capítulo."]], resumo:num(cap.size) + " dos 96 capítulos da NCM aparecem em atos desta edição."};
+    }
+
+    /* ---------- Fontes: um pilar por coleta ---------- */
+    function coletas(c) {
+        const F = c.fontes, pecas = [], rotulos = [], COL = 9, ESTADO = {completa:"executivo", vazia:"suave", parcial:"judiciario"}, maior = Math.max(1, ...F.map(f => f.n)); let falhas = 0;
+        F.forEach((f, i) => {
+            const x = (i % COL - (COL - 1) / 2) * .27, z = (Math.floor(i / COL) - (Math.ceil(F.length / COL) - 1) / 2) * .34, h = f.n ? .05 + .5 * Math.sqrt(f.n / maior) : .016, cor = c.cores[ESTADO[f.estado] || "legislativo"], dica = [f.nome, f.texto + ". " + quantos(f.n, "registro", "registros")];
+            if (!ESTADO[f.estado]) falhas++;
+            pecas.push({chave:"v" + f.id, malha:"cilindro", pos:[x, .008, z], meia:[.112, .008, .112], raio:.005, cor:c.cores.piso, dica, ordem:i / F.length * .4}, {chave:f.id, malha:"cilindro", pos:[x, .018 + h / 2, z], meia:[.082, h / 2, .082], raio:.012, cor, brilho:.14, metal:.3, dica, ordem:.2 + i / F.length * .6});
+            if (f.n / maior > .12) rotulos.push({acima:true, p:[x, h + .055, z], nome:f.curto, n:f.n, miudo:true});
+        });
+        return {pecas, rotulos, altura:.6, giro:1, vista:{yaw:.36, pitch:.5, alvo:[0, .1, 0]}, piso:{limite:[0, 0, 1.65, .95]}, legenda:[["Coleta completa", cssDe(c.cores.executivo)], ["Parcial", cssDe(c.cores.judiciario)], ["Sem resposta", cssDe(c.cores.legislativo)]], resumo:quantos(F.length, "fonte", "fontes") + ", " + num(falhas) + " sem resposta nesta edição."};
+    }
+
+    /* ---------- Capa, bloco da reforma: um bloco por ano, alinhado à régua ---------- */
+    const LARGO = 2.6;      // largura do mundo nos modelos que ocupam a faixa inteira
+    function pista(c) {
+        const r = c.dados.reforma, serie = r.icms_iss.serie, W = LARGO / serie.length, F = .19, A = Math.min(.95, LARGO / c.razao * .6), pecas = [], rotulos = [];
+        serie.forEach(([ano, v], i) => {
+            const x = (i + .5) * W - LARGO / 2, h = A * v / 100, ativo = i === c.ativo, marcos = r.marcos.filter(m => m.data?.slice(0, 4) === ano), acao = () => c.aoAno(i), m = W * .455;
+            const dica = [ano + ": ICMS e ISS a " + v + "% das alíquotas de hoje", ativo ? (marcos.length ? quantos(marcos.length, "marco neste ano", "marcos neste ano") : "") : "Clique para ver o ano"];
+            pecas.push({chave:"base" + ano, malha:"caixa", pos:[x, .009, 0], meia:[m, .009, F], raio:.004, cor:ativo ? c.cores.quente : c.cores.piso, brilho:ativo ? .5 : 0, metal:.3, dica, acao, ordem:i * .05},
+                {chave:"resta" + ano, malha:"caixa", pos:[x, .02 + h / 2, -.05], meia:[m, Math.max(.0006, h / 2), F - .05], raio:.012, cor:ativo ? c.cores.marfim : c.cores.suave, brilho:ativo ? .28 : .1, metal:.25, dica, acao, ordem:.1 + i * .08},
+                ...(v === 100 ? [] : [{chave:"saiu" + ano, malha:"caixa", pos:[x, .023 + h + (A - h) / 2, -.05], meia:[m, (A - h) / 2 - .002, F - .05], raio:.012, cor:c.cores.apagado, brilho:ativo ? .2 : .04, metal:.5, dica:[ano + ": " + (100 - v) + "% do ICMS e do ISS já saíram", "O IBS ocupa esse espaço"], acao, ordem:.25 + i * .08}]));
+            const passo = Math.min(.05, m * 2 / Math.max(1, marcos.length));
+            marcos.forEach((mk, k) => pecas.push({chave:"marco" + mk.id, malha:"esfera", pos:[x + (k - (marcos.length - 1) / 2) * passo, .018 + passo * .36, F - .035], meia:Array(3).fill(passo * .36), raio:passo * .36, cor:mk.momento === "passado" ? c.cores.suave : c.cores.marfim, brilho:mk.momento === "passado" ? 0 : .5, metal:.3, cai:true, ordem:.5 + i * .08, dica:[mk.titulo, periodoDoMarco(mk)], acao:ir("reforma", {marco:mk.id})}));
+            rotulos.push({p:[x, A + .025, -F], nome:v + "%", acima:true});
+        });
+        const l = LARGO / 2;
+        return {pecas, rotulos, altura:A, giro:.1, volta:true, lente:.21, vista:{yaw:0, pitch:.2, alvo:[0, A / 2, 0]}, piso:{limite:[0, 0, l * .77, .5]}, limites:[[-l, 0, F], [l, 0, F]], legenda:[], resumo:"Quanto resta do ICMS e do ISS: " + serie.map(([a, v]) => a + ", " + v + "%").join("; ") + "."};
+    }
+
+    /* ---------- Placar: cada peça é uma tese; o filtro da lista apaga as demais ---------- */
+    function placar(c) {
+        const ORDEM = ["contribuinte", "neutro", "a_classificar", "pautado", "disputa", "fisco"], NOME = {contribuinte:"Contribuinte", neutro:"Neutras", a_classificar:"A classificar", pautado:"Na pauta", disputa:"Aguardando julgamento", fisco:"Fisco"}, CURTO = c.razao < 2 ? {a_classificar:"Sem lado", disputa:"Aguardando"} : {};
+        const COR = {contribuinte:c.cores.executivo, fisco:c.cores.judiciario, neutro:c.cores.suave, a_classificar:c.cores.apagado, pautado:c.cores.quente, disputa:misto(c.cores.apagado, c.cores.carf, .5)}, ALTO = {neutro:.07, a_classificar:.028, pautado:.12, disputa:.07};
+        const grupos = ORDEM.map(g => [g, c.itens.filter(x => x.grupo === g)]).filter(g => g[1].length), n = c.itens.length, VAO = .05, util = LARGO - VAO * (grupos.length - 1), pecas = [], rotulos = [];
+        // fileiras suficientes para as peças ficarem perto do quadrado na proporção da caixa
+        const fundo = Math.min(2.4, Math.max(.3, LARGO / c.razao * (c.razao < 2 ? 1.3 : .86))), fila = Math.max(1, Math.round(Math.sqrt(n * fundo / util))), colunas = grupos.reduce((s, g) => s + Math.ceil(g[1].length / fila), 0), lado = util / colunas, prof = Math.min(lado, fundo / fila), F = prof * fila / 2;
+        let x0 = -LARGO / 2;
+        for (const [g, lista] of grupos) {
+            const cols = Math.ceil(lista.length / fila), largo = cols * lado, direita = g === "fisco";
+            lista.forEach((q, i) => {
+                const col = Math.floor(i / fila), k = direita ? cols - 1 - col : col, z = -F + (i % fila + .5) * prof, h = q.aceso ? (ALTO[g] || (q.firme ? .2 : .14)) : .01;
+                pecas.push({chave:q.id, malha:"caixa", pos:[x0 + (k + .5) * lado, h / 2, z], meia:[lado * .43, h / 2, prof * .43], raio:Math.min(.012, lado * .12), cor:q.aceso ? COR[g] : misto(COR[g], c.cores.piso, .78), brilho:q.aceso && ALTO[g] === undefined ? .16 : .03, metal:.4, ordem:(x0 + (k + .5) * lado + LARGO / 2) / LARGO * .8, dica:[q.texto, q.nota], acao:q.acao});
+            });
+            rotulos.push({p:[x0 + largo / 2, 0, F + .17], nome:CURTO[g] || NOME[g], n:lista.filter(q => q.aceso).length, cor:cssDe(COR[g]), chave:g, acao:() => c.aoGrupo(g)});
+            x0 += largo + VAO;
+        }
+        const l = LARGO / 2;
+        return {pecas, rotulos, altura:.2, giro:.22, volta:true, lente:.21, vista:{yaw:0, pitch:.62, alvo:[0, .05, 0]}, piso:{limite:[0, 0, l * .77, F + .25]}, limites:[[-l, 0, F], [l, 0, F], [0, .2, -F]], legenda:[],
+            resumo:grupos.map(([g, L]) => NOME[g] + ": " + L.length).join("; ") + "."};
+    }
+
+    return {radar, dias, temas, plenario, pilhas, portico, arquivo, calendario, escada, balanca, patio, coletas, pista, placar};
+})();
+
+</script>
+<script>
+"use strict";
+/* Campo: motor 3D do Radar, em WebGL2 e sem biblioteca. Desenha peças com volume (caixas, setores, cilindros e esferas)
+   com luz de estúdio, sombra e reflexo no piso. Cada peça é um dado: tem nome, quantidade e destino ao clicar.
+   As formas ficam em modelos.js; quem escolhe a forma e o recorte é palco.js. */
+const criarCampo = () => {
+    const reduzir = matchMedia("(prefers-reduced-motion: reduce)");
+    const PASSO = 24, FOV = 26 * Math.PI / 180, SOMBRA = 1536;
+    const MALHAS = ["setor", "caixa", "folha", "cilindro", "esfera"];
+    let gl, tela, caixa, rotulos, legenda, dica, alternativo, observador, prog = {}, malhas = {}, vaoChao, bufHalo, vaoHalo, texSombra, fboSombra, fboDedo, texDedo;
+    let pecas = new Map(), lista = [], cena = null, forma = "radar", dados = null, destacados = new Map(), marcas = [], etiquetas = [];
+    let regiao = null, ligado = false, visivel = false, quadro = null, ultimo = 0, sujo = true, ouvintes = new WeakSet(), aoEscolher = () => {}, aoAgrupar = () => {}, arrastando = false, moveu = false;
+    let cam = {yaw:0, pitch:.5}, giro = 0, inercia = 0, mira = [0, 0], miraAlvo = [0, 0], enquadre = null, alvoEnquadre = null, medida = "", feixe = 0, foco = 0, dedo = null, cores = {}, qualidade = 2, custo = 0, medidos = 0;
+    let vp = new Float32Array(16), luzVP = new Float32Array(16), olho = [0, 0, 0], selecao = "", yawAtual = 0;
+
+    /* ---------- contas ---------- */
+    const curva = t => 1 - Math.pow(1 - t, 3.2);
+    const mult = (a, b, o = new Float32Array(16)) => { for (let c = 0; c < 4; c++) for (let l = 0; l < 4; l++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + l] * b[c * 4 + k]; o[c * 4 + l] = s; } return o; };
+    const norma = v => { const n = Math.hypot(...v) || 1; return v.map(x => x / n); };
+    const cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+    const ponto = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    function olhar(de, para) {
+        const z = norma(de.map((v, i) => v - para[i])), x = norma(cruz([0, 1, 0], z)), y = cruz(z, x);
+        return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -ponto(x, de), -ponto(y, de), -ponto(z, de), 1]);
+    }
+    const LUZ = norma([-.52, 1, .42]);
+
+    /* ---------- malhas: vértice = canto (c) + normal (n); o raio da borda entra no shader ---------- */
+    function malhaCaixa(divisoes, borda) {
+        const V = [], I = [], passos = [];
+        for (let k = 0; k <= borda; k++) passos.push([-1, -Math.tan((1 - k / borda) * Math.PI / 4)]);
+        const eixo = n => { const e = [...passos]; for (let k = 1; k < n; k++) e.push([k / n * 2 - 1, 0]); for (let k = borda; k >= 0; k--) e.push([1, -passos[k][1]]); return e; };
+        for (const [a, u, v] of [[0, 1, 2], [1, 0, 2], [2, 0, 1]]) for (const s of [-1, 1]) {
+            const U = eixo(u === 0 ? divisoes : 1), W = eixo(v === 0 ? divisoes : 1), base = V.length / 6;
+            for (const [cu, tu] of U) for (const [cv, tv] of W) {
+                const c = [0, 0, 0], n = [0, 0, 0]; c[a] = s; c[u] = cu; c[v] = cv; n[a] = s; n[u] = tu; n[v] = tv;
+                V.push(...c, ...norma(n));
+            }
+            for (let i = 0; i < U.length - 1; i++) for (let j = 0; j < W.length - 1; j++) { const p = base + i * W.length + j, q = p + W.length; I.push(p, q, p + 1, p + 1, q, q + 1); }
+        }
+        return [V, I];
+    }
+    function malhaCilindro(lados, borda) {
+        const V = [], I = [], perfil = [[0, -1, 0, -1]];
+        for (let k = 0; k <= borda; k++) { const g = -Math.PI / 2 + k / borda * Math.PI / 2; perfil.push([1, -1, Math.cos(g), Math.sin(g)]); }
+        for (let k = 0; k <= borda; k++) { const g = k / borda * Math.PI / 2; perfil.push([1, 1, Math.cos(g), Math.sin(g)]); }
+        perfil.push([0, 1, 0, 1]);
+        for (let i = 0; i <= lados; i++) { const g = i / lados * Math.PI * 2, x = Math.cos(g), z = Math.sin(g); for (const [cr, cy, nr, ny] of perfil) V.push(x * cr, cy, z * cr, x * nr, ny, z * nr); }
+        for (let i = 0; i < lados; i++) for (let j = 0; j < perfil.length - 1; j++) { const p = i * perfil.length + j, q = p + perfil.length; I.push(p, q, p + 1, p + 1, q, q + 1); }
+        return [V, I];
+    }
+
+    /* ---------- shaders ---------- */
+    const CABECA = "#version 300 es\nprecision highp float;precision highp int;\n";
+    const FORMA = `layout(location=0) in vec3 c;layout(location=1) in vec3 n;layout(location=2) in vec4 i0;layout(location=3) in vec4 i1;layout(location=4) in vec4 i2;layout(location=5) in vec4 i3;layout(location=6) in vec4 i4;
+uniform float espelho;
+void montar(out vec3 P,out vec3 N){
+ bool setor=i0.w>.5;vec3 L=setor?vec3(i1.x*i0.z,i1.yz):i1.xyz;float r=min(i1.w,min(L.x,min(L.y,L.z)));vec3 p=c*(L-r)+n*r;
+ if(setor){float a=i0.x+p.x/i0.z,rr=i0.z+p.z;vec3 er=vec3(sin(a),0.,-cos(a)),et=vec3(cos(a),0.,sin(a));P=er*rr+vec3(0.,i0.y+p.y,0.);N=et*n.x+vec3(0.,n.y,0.)+er*n.z;}
+ else{float cz=cos(i2.y),sz=sin(i2.y),cy=cos(i2.x),sy=sin(i2.x);mat3 Z=mat3(cz,sz,0.,-sz,cz,0.,0.,0.,1.),Y=mat3(cy,0.,-sy,0.,1.,0.,sy,0.,cy);P=Y*(Z*p)+i0.xyz;N=Y*(Z*n);}
+ P.y*=espelho;N.y*=espelho;}`;
+    const VS = CABECA + FORMA + `uniform mat4 vp;uniform vec2 d;out vec3 vP,vN;out float vY;flat out vec4 cor,mat;flat out float quem;
+void main(){vec3 P,N;montar(P,N);vP=P;vN=N;vY=c.y*.5+.5;cor=i3;mat=i2;quem=i4.x;gl_Position=vp*vec4(P,1.);gl_Position.xy+=d*gl_Position.w;}`;
+    const LUZES = `uniform vec3 olho,luz,quente,ceu,piso;uniform float claro;uniform highp sampler2DShadow sombra;uniform mat4 lvp;
+float sombrear(vec3 P,vec3 N){vec4 q=lvp*vec4(P+N*.006,1.);vec3 s=q.xyz/q.w*.5+.5;if(s.x<0.||s.x>1.||s.y<0.||s.y>1.||s.z>1.)return 1.;float t=0.;
+ for(int i=0;i<12;i++){float a=float(i)*2.39996,r=sqrt(float(i)+.5)*.62;t+=texture(sombra,vec3(s.xy+vec2(cos(a),sin(a))*r/${SOMBRA}.*1.6,s.z-.0016));}return t/12.;}
+vec3 estudio(vec3 d,float aspero){float f=mix(70.,5.,aspero),a=max(dot(d,luz),0.),b=max(dot(d,normalize(vec3(.85,.35,-.5))),0.),t=smoothstep(-.35,1.,d.y);
+ vec3 e=mix(piso,ceu,t);e+=vec3(1.,.97,.94)*pow(a,f)*mix(2.2,.55,aspero);e+=quente*pow(b,f*.6)*mix(1.1,.5,aspero)*(1.-claro*.55);
+ float faixa=smoothstep(.02,.0,abs(d.y-.42+d.x*.12)-.05);return e+vec3(.5,.47,.5)*faixa*(1.-aspero)*.8;}`;
+    const FS = CABECA + LUZES + `in vec3 vP,vN;in float vY;flat in vec4 cor,mat;flat in float quem;uniform float foco,feixe,radar,espelho,opaco;out vec4 saida;
+void main(){if(espelho<0.&&vP.y>0.)discard;vec3 N=normalize(vN),V=normalize(olho-vP);float nv=max(dot(N,V),.001);
+ vec3 base=cor.rgb*cor.rgb;float metal=mat.w,brilho=mat.z,aspero=mix(.46,.24,metal);
+ vec3 H=normalize(luz+V);float nl=max(dot(N,luz),0.),nh=max(dot(N,H),0.),a2=aspero*aspero;a2*=a2;float D=a2/(3.14159*pow(nh*nh*(a2-1.)+1.,2.));
+ vec3 F0=mix(vec3(.045),base,metal);float fr=pow(1.-nv,5.);vec3 F=F0+(1.-F0)*fr;
+ float s=espelho<0.?1.:sombrear(vP,N);float alto=abs(vP.y),oc=mix(.42,1.,smoothstep(0.,.11,alto))*mix(.72,1.,smoothstep(-.2,.6,N.y));
+ vec3 difusa=base*(1.-metal*.75);
+ vec3 L=difusa*(vec3(1.,.965,.93)*nl*s*2.35+estudio(N,1.)*oc*.92);
+ L+=F*D*nl*s*.85*vec3(1.,.97,.94);L+=estudio(reflect(-V,N),aspero)*F*oc*mix(.75,1.1,metal);
+ L+=base*brilho*(.55+.9*vY);
+ if(radar>.0){float g=atan(vP.x,-vP.z),at=mod(feixe-g,6.28318);L+=(base*1.4+quente*.22)*radar*pow(max(0.,1.-at/1.25),2.)*(.35+.65*max(N.y,0.));}
+ if(foco>.5&&abs(quem-foco)<.5)L=L*1.35+quente*(.18+.5*fr);
+ L*=1.-claro*.2;L=L/(1.+L*.34);L=pow(max(L,0.),vec3(1./2.2));
+ L+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.98,78.23)))*43758.5)-.5)/255.;
+ float al=cor.a;if(espelho<0.)al*=.42*smoothstep(-.42,0.,vP.y);saida=vec4(L*al,al);}`;
+    const VSOMBRA = CABECA + FORMA + "uniform mat4 vp;void main(){vec3 P,N;montar(P,N);gl_Position=vp*vec4(P,1.);}";
+    const FSOMBRA = CABECA + "void main(){}";
+    const VDEDO = CABECA + FORMA + "uniform mat4 vp;uniform vec2 d;uniform vec4 lupa;flat out float quem;void main(){vec3 P,N;montar(P,N);quem=i4.x;gl_Position=vp*vec4(P,1.);gl_Position.xy+=d*gl_Position.w;gl_Position.xy=gl_Position.xy*lupa.xy+lupa.zw*gl_Position.w;}";
+    const FDEDO = CABECA + "flat in float quem;out vec4 saida;void main(){float q=floor(quem+.5);saida=vec4(mod(q,256.)/255.,floor(q/256.)/255.,0.,1.);}";
+    const VCHAO = CABECA + "layout(location=0) in vec2 c;uniform mat4 vp;uniform vec2 d;out vec3 vP;void main(){vP=vec3(c.x*3.4,0.,c.y*3.4);gl_Position=vp*vec4(vP,1.);gl_Position.xy+=d*gl_Position.w;}";
+    const FCHAO = CABECA + LUZES + `in vec3 vP;uniform vec3 linha;uniform vec4 limite;uniform vec4 aneis;uniform float feixe,radar,desenho,opaco;out vec4 saida;
+float traco(float v){float w=fwidth(v);return 1.-smoothstep(w*.6,w*1.7,abs(v));}
+void main(){vec2 q=(vP.xz-limite.xy)/limite.zw;float some=1.-smoothstep(.55,1.32,length(q));if(some<=0.)discard;
+ float s=sombrear(vP,vec3(0.,1.,0.));vec3 V=normalize(olho-vP);float fr=pow(1.-max(V.y,0.),4.);
+ vec3 cor=mix(piso*1.15,ceu*1.05,.42+.3*fr);cor*=mix(claro>.5?.62:.3,1.,s);float al=some*mix(.62,.72,claro);
+ if(claro>.5){cor=mix(vec3(.30,.20,.25),vec3(1.),s);al=some*mix(.34,.0,s)+some*.10*s;}
+ float l=0.;float r=length(vP.xz);
+ if(desenho>.5&&desenho<1.5){for(int i=0;i<4;i++)if(aneis[i]>0.)l=max(l,traco(r-aneis[i])*.75);float cruz_=max(traco(vP.x),traco(vP.z))*step(r,aneis[3])*step(aneis[0],r);l=max(l,cruz_*.6);
+  float g=r*192.;float dente=step(aneis[3]+.012,r)*step(r,aneis[3]+.03)*smoothstep(.55,.75,cos(atan(vP.x,-vP.z)*120.));l=max(l,dente*.7);}
+ if(desenho>1.5){vec2 m=abs(fract(vP.xz/aneis.xy-.5)-.5)*aneis.xy,w=fwidth(vP.xz);vec2 t=1.-smoothstep(w*.6,w*1.7,m);l=max(t.x,t.y)*.34;}
+ float va=l*some*.62;vec3 c=cor*al*(1.-va)+linha*va;float a=al*(1.-va)+va;
+ if(radar>0.){float at=mod(feixe-atan(vP.x,-vP.z),6.28318),k=radar*step(r,aneis[3]);float v=k*(pow(max(0.,1.-at/1.25),2.)*.42+(1.-smoothstep(0.,.012/max(r,.05),at))*.75);c=mix(c,quente,v);a=a+v*(1.-a);}
+ saida=vec4(c,a);}`;
+    const VHALO = CABECA + "layout(location=0) in vec4 a;uniform mat4 vp;uniform vec2 d;uniform float t;void main(){gl_Position=vp*vec4(a.xyz,1.);gl_Position.xy+=d*gl_Position.w;gl_PointSize=a.w*t/gl_Position.w;}";
+    const FHALO = CABECA + "uniform vec3 quente;uniform float claro;out vec4 saida;void main(){float r=length(gl_PointCoord-.5)*2.;float k=pow(max(0.,1.-r),2.6)*mix(.62,.3,claro);saida=vec4(quente*k,k*mix(.25,1.,claro));}";
 
     function programa(v, f) {
         const p = gl.createProgram();
         for (const [tipo, fonte] of [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]]) {
-            const s = gl.createShader(tipo);
-            gl.shaderSource(s, fonte); gl.compileShader(s);
+            const s = gl.createShader(tipo); gl.shaderSource(s, fonte); gl.compileShader(s);
             if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
             gl.attachShader(p, s);
         }
@@ -8967,312 +9336,289 @@ vec3 c=mix(c0,mix(c1,c2,q),luz);float al=(mix(.5,.95,luz)+.4*br)*miolo+aura;al=m
         return {p, u};
     }
 
-    let medida = [], medidaEm = 0, custo = 0, medidos = 0, qualidade = 2, rolagem = 0;
-    function regiaoAtual(l, h) {
-        const agora = performance.now();
-        if (medida[0] !== l || medida[1] !== h || agora - medidaEm > 600) { medida = [l, h, regiao(l, h)]; medidaEm = agora; }
-        return medida[2];
+    function preparar() {
+        prog = {peca:programa(VS, FS), sombra:programa(VSOMBRA, FSOMBRA), dedo:programa(VDEDO, FDEDO), chao:programa(VCHAO, FCHAO), halo:programa(VHALO, FHALO)};
+        const G = {setor:malhaCaixa(8, 2), caixa:malhaCaixa(1, 3), folha:malhaCaixa(1, 1), cilindro:malhaCilindro(40, 3), esfera:malhaCilindro(28, 8)};
+        for (const nome of MALHAS) {
+            const [V, I] = G[nome], vao = gl.createVertexArray(), inst = gl.createBuffer(); gl.bindVertexArray(vao);
+            gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW);
+            for (const k of [0, 1]) { gl.enableVertexAttribArray(k); gl.vertexAttribPointer(k, 3, gl.FLOAT, false, 24, k * 12); }
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(I), gl.STATIC_DRAW);
+            gl.bindBuffer(gl.ARRAY_BUFFER, inst);
+            for (let k = 0; k < 5; k++) { gl.enableVertexAttribArray(2 + k); gl.vertexAttribPointer(2 + k, 4, gl.FLOAT, false, PASSO * 4, k * 16); gl.vertexAttribDivisor(2 + k, 1); }
+            malhas[nome] = {vao, inst, indices:I.length, n:0, dados:new Float32Array(0)};
+        }
+        vaoChao = gl.createVertexArray(); gl.bindVertexArray(vaoChao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        vaoHalo = gl.createVertexArray(); bufHalo = gl.createBuffer(); gl.bindVertexArray(vaoHalo); gl.bindBuffer(gl.ARRAY_BUFFER, bufHalo);
+        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
+        texSombra = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, texSombra);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, SOMBRA, SOMBRA, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+        for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+        fboSombra = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fboSombra); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, texSombra, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE);
+        fboDedo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fboDedo); texDedo = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, texDedo);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texDedo, 0);
+        const rb = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, rb); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, 1, 1); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
 
-    function matriz() {
-        const razao = tela.width / tela.height, f = 1 / Math.tan(FOV / 2), yaw = cam.yaw + giroMao + mira[0] * .12, pitch = cam.pitch + mira[1] * .07 + rolagem * .5;
-        // recua até o desenho caber na região livre e centraliza nela
-        const l = tela.clientWidth, h = tela.clientHeight, [rx, ry, rw, rh] = regiaoAtual(l, h), sen = Math.sin(cam.pitch);
-        const [largo, alto] = arranjo === "dias" ? [3.1, 1.6] : arranjo === "temas" ? [extensao.temas[0] + .12, extensao.temas[1] * sen + .5] : [2.5, 2.3 * sen + .5];
-        const alvoDist = Math.max(largo / rw, alto / rh) * f * h / 2 + (arranjo === "dias" ? .25 : .1);
-        distReal = distReal && !reduzir.matches ? distReal + (alvoDist - distReal) * .08 : alvoDist;
-        const dist = distReal;
-        deslocar = [(rx + rw / 2) / l * 2 - 1, 1 - (ry + rh / 2) / h * 2];
-        const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), [ax, ay, az] = cam.alvo;
-        // visão: gira em Y, inclina em X e recua
-        const V = [cy, sp * sy, -cp * sy, 0, 0, cp, sp, 0, sy, -sp * cy, cp * cy, 0, 0, 0, 0, 1];
-        V[12] = -(V[0] * ax + V[4] * ay + V[8] * az); V[13] = -(V[1] * ax + V[5] * ay + V[9] * az); V[14] = -(V[2] * ax + V[6] * ay + V[10] * az) - dist;
-        const pr = [f / razao, 0, 0, 0, 0, f, 0, 0, 0, 0, -1.02, -1, 0, 0, -.2, 0];
-        for (let c = 0; c < 4; c++) for (let l = 0; l < 4; l++) mvp[c * 4 + l] = pr[l] * V[c * 4] + pr[4 + l] * V[c * 4 + 1] + pr[8 + l] * V[c * 4 + 2] + pr[12 + l] * V[c * 4 + 3];
+    /* ---------- peças ---------- */
+    const valores = p => [...p.pos, p.malha === "setor" ? 1 : 0, ...p.meia, p.raio ?? .008, p.ry || 0, p.rz || 0, p.brilho || 0, p.metal || 0, ...p.cor, 1];
+    function trocarCena(nova, mudouForma) {
+        const agora = performance.now(), novas = new Map(), parado = reduzir.matches;
+        nova.pecas.forEach((p, k) => {
+            const alvo = valores(p), velha = !mudouForma && pecas.get(p.chave), nasce = [...alvo];
+            if (!velha) { nasce[5] = .0005; nasce[1] = p.cai ? alvo[1] + .5 : Math.max(0, alvo[1] - alvo[5]); if (p.cai) nasce[5] = alvo[5]; nasce[15] = p.cai ? 0 : 1; }
+            const de = velha ? estado(velha, agora) : nasce, atraso = parado ? 0 : velha ? (p.ordem || 0) * 140 : (mudouForma ? 160 : 0) + (p.ordem ?? k / nova.pecas.length) * 620;
+            novas.set(p.chave, {p, de, para:alvo, inicio:agora + atraso, dura:parado ? 1 : velha ? 620 : 760, id:k + 1});
+        });
+        const saindo = [];
+        if (!parado) for (const [chave, v] of pecas) if (!novas.has(chave) && !v.sai) {
+            const de = estado(v, agora), para = [...de]; para[1] = Math.max(0, de[1] - de[5]) ; para[5] = .0004; para[15] = 0;
+            saindo.push([(mudouForma ? "x" + agora + ":" : "") + chave, {p:v.p, de, para, inicio:agora, dura:mudouForma ? 260 : 380, id:0, sai:true}]);
+        }
+        pecas = new Map([...novas, ...saindo]); lista = [...pecas.values()];
+        cena = nova; sujo = true;
     }
-
-    function projetar(x, y, z) {
-        const w = mvp[3] * x + mvp[7] * y + mvp[11] * z + mvp[15];
-        return [((mvp[0] * x + mvp[4] * y + mvp[8] * z + mvp[12]) / w + deslocar[0] + 1) / 2 * tela.clientWidth,
-            (1 - (mvp[1] * x + mvp[5] * y + mvp[9] * z + mvp[13]) / w - deslocar[1]) / 2 * tela.clientHeight, w];
+    function estado(v, agora) {
+        const t = Math.min(1, Math.max(0, (agora - v.inicio) / v.dura));
+        if (t >= 1) return v.para; if (t <= 0) return v.de;
+        const e = curva(t); return v.para.map((x, i) => v.de[i] + (x - v.de[i]) * e);
     }
-
-    const sobe = () => acesosAgora && acesosAgora.size <= 40 ? (arranjo === "radar" ? .26 : .1) : 0;
-    let subida = 0;
-    function posicao(i, agora) {
-        const e = etapa(seed[i], agora), l = luzA[i] + (luzB[i] - luzA[i]) * e, p = [];
-        for (let k = 0; k < 3; k++) p[k] = A[i * 3 + k] + (B[i * 3 + k] - A[i * 3 + k]) * e;
-        if (e > 0 && e < 1 && A[i * 3] !== B[i * 3]) p[1] += Math.sin(e * Math.PI) * (.1 + .35 * seed[i]);
-        p[1] += l * subida * (.7 + .6 * seed[i]);
-        return p;
+    function enviar(agora) {      // devolve true enquanto alguma peça se move
+        let move = false; const porMalha = Object.fromEntries(MALHAS.map(m => [m, []]));
+        lista = lista.filter(v => !v.sai || agora < v.inicio + v.dura);
+        for (const v of lista) { if (agora < v.inicio + v.dura) move = true; if (agora < v.inicio && v.de[15] === 0) continue; porMalha[v.p.malha].push(v); }
+        for (const m of MALHAS) {
+            const M = malhas[m], L = porMalha[m]; M.n = L.length; if (!L.length) continue;
+            if (M.dados.length < L.length * PASSO) M.dados = new Float32Array(L.length * PASSO * 2);
+            L.forEach((v, i) => { M.dados.set(estado(v, agora), i * PASSO); M.dados[i * PASSO + 16] = v.id; });
+            gl.bindBuffer(gl.ARRAY_BUFFER, M.inst); gl.bufferData(gl.ARRAY_BUFFER, M.dados.subarray(0, L.length * PASSO), gl.DYNAMIC_DRAW);
+        }
+        return move;
     }
+    function desenharPecas() { for (const m of MALHAS) { const M = malhas[m]; if (!M.n) continue; gl.bindVertexArray(M.vao); gl.drawElementsInstanced(gl.TRIANGLES, M.indices, gl.UNSIGNED_SHORT, 0, M.n); } gl.bindVertexArray(null); }
 
-    function linhasGL(verts, cor, alfa) {
-        if (!verts?.length || alfa <= .003) return;
-        gl.useProgram(progLinha.p);
-        gl.bindBuffer(gl.ARRAY_BUFFER, bufs.linha);
-        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.DYNAMIC_DRAW);
-        const at = gl.getAttribLocation(progLinha.p, "a");
-        gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 0, 0);
-        gl.uniformMatrix4fv(progLinha.u.m, false, mvp); gl.uniform2fv(progLinha.u.d, deslocar); gl.uniform4fv(progLinha.u.c, [...cor, alfa]);
-        gl.drawArrays(gl.LINES, 0, verts.length / 3);
+    /* ---------- câmera ---------- */
+    function visao(yaw, pitch, dist, alvo, razao) {
+        const de = [alvo[0] + Math.sin(yaw) * Math.cos(pitch) * dist, alvo[1] + Math.sin(pitch) * dist, alvo[2] + Math.cos(yaw) * Math.cos(pitch) * dist], f = 1 / Math.tan((cena.lente || FOV) / 2), n = .1, l = 40;
+        const pr = new Float32Array([f / razao, 0, 0, 0, 0, f, 0, 0, 0, 0, (l + n) / (n - l), -1, 0, 0, 2 * l * n / (n - l), 0]);
+        return {m:mult(pr, olhar(de, alvo)), de};
     }
+    const projetarCom = (m, p) => { const w = m[3] * p[0] + m[7] * p[1] + m[11] * p[2] + m[15]; return [(m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12]) / w, (m[1] * p[0] + m[5] * p[1] + m[9] * p[2] + m[13]) / w, w]; };
+    const flutuar = (r, yaw) => [r.p[0], r.orbita * Math.max(0, -(r.p[0] * Math.sin(yaw) + r.p[2] * Math.cos(yaw))), r.p[2]];      // o nome sobe quando fica atrás do modelo
+    function contorno(c) {      // pontos que precisam caber na região: as próprias peças e os rótulos
+        const P = (c.rotulos || []).map(r => r.orbita ? flutuar(r, c.vista.yaw) : r.p), extra = c.limites || [];
+        for (const p of c.pecas) {
+            const [x, y, z] = p.pos, [mx, my, mz] = p.meia;
+            if (p.malha === "setor") for (const a of [x - mx, x + mx]) P.push([Math.sin(a) * (z + mz), y + my, -Math.cos(a) * (z + mz)]);
+            else P.push([x - mx, y + my, z - mz], [x + mx, y + my, z - mz], [x - mx, y - my, z + mz], [x + mx, y - my, z + mz]);
+        }
+        return P.concat(extra);
+    }
+    function calcularEnquadre() {      // recua até o modelo caber na região livre e o centraliza nela
+        const l = tela.clientWidth, h = tela.clientHeight; let [rx, ry, rw, rh] = regiao(l, h);
+        // o texto dos rótulos laterais também precisa caber
+        const estreita = l < 560; for (const e of etiquetas) for (const k of ["lado", "esquerda"]) if (e["era_" + k] ??= e[k] || false) { e[k] = !estreita; e.acima = estreita; e.el.classList.toggle(k, !estreita); e.el.classList.toggle("acima", estreita); }
+        for (const e of etiquetas) { const c = e.el.firstChild.getBoundingClientRect(); if (c.width) { e.largo = c.width; e.alto = c.height; } }      // a fonte ou o lado do texto podem ter mudado
+        const topo = Math.max(0, ...etiquetas.filter(e => e.acima && (!estreita || !e.miudo)).map(e => e.alto)); ry += topo; rh -= topo;
+        const direita = Math.max(0, ...etiquetas.filter(e => e.lado).map(e => e.largo)), esquerda = Math.max(0, ...etiquetas.filter(e => e.esquerda).map(e => e.largo)); rx += esquerda; rw -= direita + esquerda;
+        const razao = l / h, v = cena.vista, alvo = v.alvo || [0, cena.altura * .35, 0];
+        const pontos = contorno(cena); let dist = 5, caixaP = null;
+        for (let k = 0; k < 7; k++) {
+            const {m} = visao(v.yaw, v.pitch, dist, alvo, razao), P = pontos.map(p => projetarCom(m, p));
+            let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (const p of P) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); }
+            caixaP = [x0, x1, y0, y1]; dist *= Math.max((x1 - x0) / 2 * l / rw, (y1 - y0) / 2 * h / rh);
+        }
+        return {dist, dx:(rx + rw / 2) / l * 2 - 1 - (caixaP[0] + caixaP[1]) / 2, dy:1 - (ry + rh / 2) / h * 2 - (caixaP[2] + caixaP[3]) / 2, alvo};
+    }
+    function projetar(p) { const [x, y] = projetarCom(vp, p); return [(x + enquadre.dx + 1) / 2 * tela.clientWidth, (1 - y - enquadre.dy) / 2 * tela.clientHeight]; }
 
+    /* ---------- quadro ---------- */
     function pintar(agora) {
-        if (!gl || !tela.clientWidth || !N) return;
-        const d = Math.min(qualidade, devicePixelRatio || 1), L = Math.round(tela.clientWidth * d), H = Math.round(tela.clientHeight * d);
-        if (tela.width !== L || tela.height !== H) { tela.width = L; tela.height = H; }
-        gl.viewport(0, 0, L, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-        matriz();
-        const t = reduzir.matches ? 1 : Math.min(1, (agora - inicio) / DURACAO);
-        linhasGL(linhas.a, cores.linha, .5 * (1 - t)); linhasGL(linhas.b, cores.linha, .5 * t);
-        if (arranjo === "radar" && !reduzir.matches && t === 1) linhasGL([0, 0, 0, Math.sin(feixe) * .96, 0, -Math.cos(feixe) * .96], cores.quente, .55);
-        const hastes = [];
-        for (const a of alvos) { const p = posicao(a.i, agora); hastes.push(p[0], 0, p[2], ...p); }
-        linhasGL(hastes, cores.quente, .55);
-        const {p, u} = prog;
-        gl.useProgram(p);
-        for (const [nome, buf, n] of [["a", bufs.a, 3], ["b", bufs.b, 3], ["k", bufs.k, 4]]) {
-            const at = gl.getAttribLocation(p, nome);
-            gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, n, gl.FLOAT, false, 0, 0);
+        if (!gl || !cena || !tela.clientWidth || !regiao) return false;
+        const d = Math.min(qualidade, devicePixelRatio || 1), L = Math.round(tela.clientWidth * d), A = Math.round(tela.clientHeight * d);
+        if (tela.width !== L || tela.height !== A) { tela.width = L; tela.height = A; medida = ""; }
+        const chave = cena.id + "|" + L + "|" + A + "|" + regiao(tela.clientWidth, tela.clientHeight).map(Math.round);
+        if (medida !== chave) { medida = chave; alvoEnquadre = calcularEnquadre(); if (!enquadre || reduzir.matches) enquadre = {...alvoEnquadre, alvo:[...alvoEnquadre.alvo]}; }
+        const move = enviar(agora), yaw = cam.yaw + giro + mira[0] * .09, pitch = Math.max(.06, cam.pitch - mira[1] * .05), v = visao(yaw, pitch, enquadre.dist, enquadre.alvo, L / A);
+        vp = v.m; olho = v.de; yawAtual = yaw;
+        const desl = [enquadre.dx, enquadre.dy], raio = 1.75, de = LUZ.map((x, i) => x * 4 + (i === 1 ? .2 : 0));
+        if (move || moveu || sujo) {      // mais uma vez depois da última peça parar, para a sombra bater com ela
+            moveu = move;
+            const o = new Float32Array([1 / raio, 0, 0, 0, 0, 1 / raio, 0, 0, 0, 0, -2 / 6, 0, 0, 0, -(1 + 7) / 6, 1]);
+            luzVP = mult(o, olhar(de, [0, .2, 0]));
+            gl.bindFramebuffer(gl.FRAMEBUFFER, fboSombra); gl.viewport(0, 0, SOMBRA, SOMBRA); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+            gl.useProgram(prog.sombra.p); gl.uniformMatrix4fv(prog.sombra.u.vp, false, luzVP); gl.uniform1f(prog.sombra.u.espelho, 1);
+            gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3); desenharPecas(); gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER, null); sujo = false;
         }
-        gl.uniformMatrix4fv(u.m, false, mvp); gl.uniform2fv(u.d, deslocar); gl.uniform1f(u.t, t);
-        gl.uniform1f(u.s, Math.min(1, Math.max(.62, tela.clientWidth / 1100)) * 3.7 * distReal * d * Math.min(1.08, Math.max(.42, medida[2][2] / 800))); gl.uniform1f(u.h, halo); gl.uniform1f(u.sobe, subida);
-        gl.uniform1f(u.feixe, feixe); gl.uniform1f(u.radar, arranjo === "radar" && !reduzir.matches ? t : 0); gl.uniform1f(u.soma, cores.escuro ? .55 : 1);
-        gl.uniform3fv(u.c0, cores.base); gl.uniform3fv(u.c1, cores.aceso); gl.uniform3fv(u.c2, cores.quente);
-        gl.drawArrays(gl.POINTS, 0, N);
+        gl.viewport(0, 0, L, A); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texSombra);
+        const varre = cena.varre && !reduzir.matches ? 1 : 0;
+        const comuns = ({p, u}) => { gl.useProgram(p); gl.uniformMatrix4fv(u.vp, false, vp); gl.uniform2fv(u.d, desl); gl.uniform3fv(u.olho, olho); gl.uniform3fv(u.luz, LUZ); gl.uniform3fv(u.quente, cores.quente); gl.uniform3fv(u.ceu, cores.ceu); gl.uniform3fv(u.piso, cores.piso);
+            gl.uniform1f(u.claro, cores.escuro ? 0 : 1); gl.uniform1i(u.sombra, 0); gl.uniformMatrix4fv(u.lvp, false, luzVP); gl.uniform1f(u.feixe, feixe); gl.uniform1f(u.radar, varre); };
+        const P = prog.peca;
+        comuns(P); gl.uniform1f(P.u.foco, foco); gl.enable(gl.DEPTH_TEST); gl.uniform1f(P.u.espelho, -1); desenharPecas();
+        gl.clear(gl.DEPTH_BUFFER_BIT);
+        const C = prog.chao; comuns(C); gl.uniform3fv(C.u.linha, cores.linha); gl.uniform4fv(C.u.limite, cena.piso.limite); gl.uniform4fv(C.u.aneis, cena.piso.aneis || [0, 0, 0, 0]); gl.uniform1f(C.u.desenho, cena.piso.desenho || 0);
+        gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(vaoChao); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.enable(gl.DEPTH_TEST);
+        gl.useProgram(P.p); gl.uniform1f(P.u.espelho, 1); desenharPecas();
+        const luzes = lista.filter(x => x.p.halo && !x.sai && agora >= x.inicio);
+        if (luzes.length) {
+            const B = new Float32Array(luzes.flatMap(x => { const e = estado(x, agora); return [e[0], e[1], e[2], x.p.halo * A]; })), Q = prog.halo;
+            gl.useProgram(Q.p); gl.uniformMatrix4fv(Q.u.vp, false, vp); gl.uniform2fv(Q.u.d, desl); gl.uniform1f(Q.u.t, 1); gl.uniform3fv(Q.u.quente, cores.quente); gl.uniform1f(Q.u.claro, cores.escuro ? 0 : 1);
+            gl.bindBuffer(gl.ARRAY_BUFFER, bufHalo); gl.bufferData(gl.ARRAY_BUFFER, B, gl.DYNAMIC_DRAW); gl.depthMask(false); gl.bindVertexArray(vaoHalo); gl.drawArrays(gl.POINTS, 0, luzes.length); gl.depthMask(true); gl.bindVertexArray(null);
+        }
+        posicionarRotulos(agora);
+        return move;
+    }
+
+    function posicionarRotulos(agora) {
+        const ocupados = [], W = tela.clientWidth;
+        for (const a of marcas) { const v = pecas.get(a.peca); if (!v) { a.el.hidden = true; continue; } a.el.hidden = false; [a.x, a.y] = projetar(estado(v, agora).slice(0, 3)); }
+        const vivas = marcas.filter(a => !a.el.hidden);
+        for (let k = 0; k < 14; k++) for (let i = 0; i < vivas.length; i++) for (let j = i + 1; j < vivas.length; j++) {      // marcas vizinhas se afastam para dar leitura e toque
+            const a = vivas[i], b = vivas[j]; let dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy); if (dist >= 34) continue; if (dist < .5) { dx = 1; dy = .2; dist = 1; }
+            const f = (34 - dist) / dist / 2; a.x -= dx * f; a.y -= dy * f; b.x += dx * f; b.y += dy * f;
+        }
+        for (const a of vivas) { a.el.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)`; ocupados.push([a.x - 17, a.y - 17, a.x + 17, a.y + 17]); }
         for (const e of etiquetas) {
-            let [x, y] = projetar(...e.p);
-            if (!e.lado) x = Math.min(tela.clientWidth - 38, Math.max(38, x));
-            e.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
-            e.el.style.opacity = t < 1 ? t * t : "";
+            let [x, y] = projetar(e.orbita ? flutuar(e, yawAtual) : e.p); y = Math.max(e.acima ? e.alto + 6 : e.alto / 2 + 6, y); const meio = e.largo / 2; if (!e.lado && !e.esquerda) x = Math.min(W - meio - 4, Math.max(meio + 4, x));
+            if (e.esquerda) x = Math.max(e.largo + 4, x);
+            const c = e.esquerda ? [x - e.largo, y - e.alto / 2, x, y + e.alto / 2] : e.lado ? [x, y - e.alto / 2, x + e.largo, y + e.alto / 2] : e.acima ? [x - meio, y - e.alto, x + meio, y] : [x - meio, y - e.alto / 2, x + meio, y + e.alto / 2];
+            const bate = ocupados.some(o => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1]);
+            e.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; e.el.toggleAttribute("data-oculto", bate); if (!bate) ocupados.push(c);
         }
-        for (const a of alvos) {
-            [a.x, a.y] = projetar(...posicao(a.i, agora));
-        }
-        // marcadores do mesmo dia caem no mesmo ponto: afasta o bastante para ler e tocar cada um
-        for (let v = 0; v < 14; v++) for (let i = 0; i < alvos.length; i++) for (let j = i + 1; j < alvos.length; j++) {
-            const a = alvos[i], b = alvos[j];
-            let dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy);
-            if (dist >= 34) continue;
-            if (dist < .5) { dx = 1; dy = .2; dist = 1; }
-            const f = (34 - dist) / dist / 2;
-            a.x -= dx * f; a.y -= dy * f; b.x += dx * f; b.y += dy * f;
-        }
-        for (const a of alvos) a.el.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)`;
     }
 
     function quadroSeguinte(agora) {
         quadro = null;
         if (!visivel || document.hidden || !ligado) return;
-        const dt = Math.min(60, agora - ultimo); ultimo = agora;
-        // máquina lenta: menos resolução antes de perder fluidez
-        custo += dt; medidos++;
-        if (medidos === 45) { if (custo / 45 > 26 && qualidade > .9) qualidade = Math.max(.9, Math.min(qualidade, devicePixelRatio || 1) - .4); custo = medidos = 0; }
-        const alvoRolagem = caixa.classList.contains("palco-tela") ? Math.min(1, Math.max(0, scrollY / innerHeight)) : 0;
-        rolagem += (alvoRolagem - rolagem) * Math.min(1, dt / 160);
-        const v = VISTA[arranjo], f = 1 - Math.exp(-dt / 420);
-        cam.pitch += (v.pitch - cam.pitch) * f; cam.dist += (v.dist - cam.dist) * f; cam.yaw += (v.yaw + Math.sin(agora / 9000) * .09 - cam.yaw) * f;
-        cam.alvo = cam.alvo.map((x, i) => x + (v.alvo[i] - x) * f);
-        mira = mira.map((x, i) => x + (miraAlvo[i] - x) * f * 1.6);
-        giroMao += inercia * dt; inercia *= Math.exp(-dt / 260);
-        halo += (haloAlvo - halo) * f; subida += (sobe() - subida) * f;
-        feixe = (feixe + dt * .00042) % (Math.PI * 2);
-        pintar(agora);
-        if (!reduzir.matches) quadro = requestAnimationFrame(quadroSeguinte);
+        const dt = Math.min(60, agora - ultimo); ultimo = agora; custo += dt; medidos++;
+        if (medidos === 40) { if (custo / 40 > 27 && qualidade > .8) { qualidade = Math.max(.8, Math.min(qualidade, devicePixelRatio || 1) - .35); medida = ""; } custo = medidos = 0; }      // máquina lenta: menos resolução antes de perder fluidez
+        const v = cena.vista, f = 1 - Math.exp(-dt / 300), perto = [];
+        const levar = (a, b, k = f) => { const n = a + (b - a) * k; perto.push(Math.abs(b - n)); return n; };
+        cam.yaw = levar(cam.yaw, v.yaw); cam.pitch = levar(cam.pitch, v.pitch); mira = mira.map((x, i) => levar(x, miraAlvo[i]));
+        if (enquadre && alvoEnquadre) { for (const k of ["dist", "dx", "dy"]) enquadre[k] = levar(enquadre[k], alvoEnquadre[k]); enquadre.alvo = enquadre.alvo.map((x, i) => levar(x, alvoEnquadre.alvo[i])); }
+        giro += inercia * dt; inercia *= Math.exp(-dt / 240); if (cena.giro) giro = Math.max(-cena.giro, Math.min(cena.giro, giro)); if (cena.volta && !arrastando) giro = levar(giro, 0);
+        feixe = (feixe + dt * .00052) % (Math.PI * 2);
+        if (dedo) procurar();
+        const move = pintar(agora);
+        // parado, o modelo para de gastar bateria; só o radar da capa continua varrendo
+        if (!reduzir.matches && (move || cena.varre || Math.abs(inercia) > 1e-6 || Math.max(...perto) > 4e-4)) quadro = requestAnimationFrame(quadroSeguinte); else custo = medidos = 0;
     }
-
     function acordar() {
-        if (quadro !== null || !ligado) return;
-        if (reduzir.matches) {      // sem animação: um único quadro, já no estado final
-            const v = VISTA[arranjo];
-            cam = {...v, alvo:[...v.alvo]}; halo = haloAlvo; subida = sobe(); mira = [0, 0];
-            requestAnimationFrame(pintar);
-            return;
-        }
-        ultimo = performance.now();
-        quadro = requestAnimationFrame(quadroSeguinte);
-    }
-
-    /* ---------- estado ---------- */
-    function enviar() {
-        const k = new Float32Array(N * 4);
-        for (let i = 0; i < N; i++) k.set([luzA[i], luzB[i], seed[i], quente[i]], i * 4);
-        for (const [b, v] of [[bufs.a, A], [bufs.b, B], [bufs.k, k]]) { gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, v, gl.DYNAMIC_DRAW); }
-    }
-
-    function congelar(agora) {      // o ponto parte de onde está, mesmo no meio de outra transição
-        for (let i = 0; i < N; i++) {
-            const e = etapa(seed[i], agora);
-            for (let k = 0; k < 3; k++) A[i * 3 + k] += (B[i * 3 + k] - A[i * 3 + k]) * e;
-            luzA[i] += (luzB[i] - luzA[i]) * e;
-        }
-    }
-
-    function escreverRotulos(R) {
-        etiquetas = R.map(r => {
-            const el = document.createElement(r.conta ? "button" : "p");
-            if (r.conta) {
-                el.type = "button"; el.setAttribute("aria-pressed", "false");
-                el.addEventListener("click", () => {
-                    const ligar = el.getAttribute("aria-pressed") !== "true";
-                    for (const o of etiquetas) if (o.conta) o.el.setAttribute("aria-pressed", String(ligar && o.el === el));
-                    aoAgrupar(ligar ? {nome:r.nome, ids:new Set(itens.filter((x, i) => (!recorte || recorte.has(x.id)) && r.conta(x, i)).map(x => x.id))} : null);
-                });
-            }
-            el.className = "campo-rotulo" + (r.miudo ? " miudo" : "") + (r.lado ? " lado" : "");
-            const s = document.createElement("span");
-            s.append(r.nome);
-            if (r.conta) s.append(document.createElement("b"));
-            el.append(s);
-            return {p:r.p, el, conta:r.conta, lado:r.lado};
-        });
-        rotulos.replaceChildren(...etiquetas.map(e => e.el));
-        contar();
-    }
-
-    function contar() {
-        for (const e of etiquetas) if (e.conta) {
-            let n = 0;
-            itens.forEach((r, i) => { if ((!recorte || recorte.has(r.id)) && e.conta(r, i)) n++; });
-            e.el.querySelector("b").textContent = n.toLocaleString("pt-BR");
-            e.el.toggleAttribute("data-vazio", !n);
-        }
-    }
-
-    function mostrar({forma = arranjo, acesos, marcadores = [], grupo = false}) {
-        if (!gl || !N) return;
-        const agora = performance.now();
-        congelar(agora);
-        acesosAgora = acesos;
-        if (!grupo) { recorte = acesos; for (const o of etiquetas) if (o.conta) o.el.setAttribute("aria-pressed", "false"); }
-        itens.forEach((r, i) => { luzB[i] = !acesos || acesos.has(r.id) ? 1 : 0; });
-        haloAlvo = acesos && acesos.size <= 40 ? 1 : acesos && acesos.size <= 420 ? .32 : 0;
-        const nova = forma !== arranjo || !linhas.b;
-        if (nova) {
-            arranjo = forma;
-            const {P, L, R} = {radar:arranjoRadar, dias:arranjoDias, temas:arranjoTemas}[forma]();
-            B = P; linhas = {a:linhas.b, b:L};
-            escreverRotulos(R);
-            giroMao = 0;
-        } else { linhas.a = linhas.b; contar(); }
-        inicio = agora;
-        const indice = new Map(itens.map((r, i) => [r.id, i]));
-        alvos = marcadores.filter(m => indice.has(m.id)).map(m => ({i:indice.get(m.id), el:m.el}));
-        rotulos.querySelectorAll(".campo-alvo").forEach(e => e.remove());
-        rotulos.append(...alvos.map(a => a.el));
-        enviar(); acordar();
-    }
-
-    function lerCores() {
-        const s = getComputedStyle(document.documentElement), hex = n => { const v = s.getPropertyValue(n).trim().slice(1); return [0, 2, 4].map(i => parseInt(v.slice(i, i + 2), 16) / 255); };
-        cores = {base:hex("--campo-base"), aceso:hex("--campo-aceso"), quente:hex("--campo-quente"), linha:hex("--campo-linha"), escuro:document.documentElement.dataset.theme !== "light"};
-    }
-
-    function carregar(edicaoAtual, destacados) {
-        dados = edicaoAtual;
-        // nos destaques vale a data da curadoria, a mesma que a lista mostra
-        itens = edicaoAtual.registros.filter(r => AREAS.includes(r.area)).map(r => destacados.get(r.id) ? {...r, data:destacados.get(r.id)} : r);
-        N = itens.length;
-        A = new Float32Array(N * 3); B = new Float32Array(N * 3); luzA = new Float32Array(N); luzB = new Float32Array(N);
-        quente = new Uint8Array(N); seed = new Float32Array(N);
-        itens.forEach((r, i) => {
-            seed[i] = sorteio("s" + r.id); quente[i] = destacados.has(r.id) ? 1 : 0;
-            const g = sorteio("g" + r.id) * 6.283, d = 1.6 + 1.8 * sorteio("d" + r.id);      // de fora para dentro
-            A.set([Math.cos(g) * d, (sorteio("h" + r.id) - .3) * 1.6, Math.sin(g) * d], i * 3);
-        });
-        B.set(A); linhas = {a:null, b:null}; inicio = -1e9;
+        if (quadro !== null || !ligado || !cena) return;
+        if (reduzir.matches) { cam = {yaw:cena.vista.yaw, pitch:cena.vista.pitch}; mira = [0, 0]; quadro = requestAnimationFrame(t => { quadro = null; if (dedo) procurar(); pintar(t + 5000); }); return; }
+        ultimo = performance.now(); quadro = requestAnimationFrame(quadroSeguinte);
     }
 
     /* ---------- cursor ---------- */
-    function maisPerto(evento) {
-        const c = tela.getBoundingClientRect(), x = evento.clientX - c.left, y = evento.clientY - c.top, agora = performance.now();
-        let melhor = -1, menor = 13;
-        for (let i = 0; i < N; i++) {
-            if (luzB[i] < .5) continue;
-            const [px, py] = projetar(...posicao(i, agora)), d = Math.hypot(px - x, py - y);
-            if (d < menor) { menor = d; melhor = i; }
-        }
-        return melhor;
+    function procurar() {      // desenha só o pixel sob o cursor, com o número da peça no lugar da cor
+        const [x, y] = dedo, L = tela.clientWidth, A = tela.clientHeight, {p, u} = prog.dedo; dedo = null;
+        if (!enquadre) return;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fboDedo); gl.viewport(0, 0, 1, 1); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST);
+        gl.useProgram(p); gl.uniformMatrix4fv(u.vp, false, vp); gl.uniform2fv(u.d, [enquadre.dx, enquadre.dy]); gl.uniform1f(u.espelho, 1);
+        const nx = x / L * 2 - 1, ny = 1 - y / A * 2, z = L / 4; gl.uniform4fv(u.lupa, [z, z * A / L, -nx * z, -ny * z * A / L]);
+        desenharPecas(); const px = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        apontar(px[0] + px[1] * 256, x, y);
     }
-
-    function ouvirCursor() {
-        let arrasto = null, andou = 0;
-        caixa.addEventListener("pointerdown", e => { if (e.target.closest("button,a,input,dialog")) return; arrasto = e.clientX; andou = 0; });
-        addEventListener("pointerup", () => { arrasto = null; });
-        addEventListener("pointercancel", () => { arrasto = null; });
-        caixa.addEventListener("pointermove", e => {
-            const c = tela.getBoundingClientRect();
-            if (arrasto !== null) {
-                const dx = e.clientX - arrasto; arrasto = e.clientX; andou += Math.abs(dx);
-                giroMao += dx * .0042; inercia = dx * .00006;
-                if (reduzir.matches) requestAnimationFrame(pintar);
-                return;
-            }
+    function apontar(id, x, y) {
+        const v = id ? lista.find(q => q.id === id) : null, p = v?.p, serve = Boolean(p?.dica); foco = serve ? id : 0;
+        // o grupo inteiro acende junto: quem aponta uma folha lê a pilha
+        dica.hidden = !serve; caixa.style.cursor = tela.style.cursor = serve && p.acao ? "pointer" : "";
+        atual = serve ? p : null;
+        if (!serve) return;
+        const [texto, menor] = p.dica, s = document.createElement("small"); s.textContent = menor || "";
+        dica.replaceChildren(texto.length > 130 ? texto.slice(0, 128).trimEnd() + "…" : texto, ...(menor ? [s] : []));
+        dica.style.transform = `translate(${Math.max(6, Math.min(x + 16, tela.clientWidth - dica.offsetWidth - 8))}px,${Math.max(8, y - 16 - dica.offsetHeight)}px)`;
+    }
+    let atual = null;
+    function ouvirCursor(alvo) {
+        let arrasto = null, andou = 0; const livre = e => !e.target.closest("button,a,input,dialog,.funil"), onde = e => { const c = tela.getBoundingClientRect(); return [e.clientX - c.left, e.clientY - c.top]; };
+        alvo.addEventListener("pointerdown", e => { if (livre(e)) { arrasto = e.clientX; andou = 0; arrastando = true; } });
+        for (const fim of ["pointerup", "pointercancel"]) addEventListener(fim, () => { if (arrasto === null) return; arrasto = null; arrastando = false; acordar(); });
+        alvo.addEventListener("pointermove", e => {
+            if (alvo !== caixa) return;
+            if (arrasto !== null) { const dx = e.clientX - arrasto; arrasto = e.clientX; andou += Math.abs(dx); giro += dx * .005; inercia = dx * .00007; dica.hidden = true; foco = 0; acordar(); return; }
             if (e.pointerType === "touch") return;
-            miraAlvo = [(e.clientX - c.left) / c.width * 2 - 1, (e.clientY - c.top) / c.height * 2 - 1];
-            const sobre = e.target.closest("button,a,.funil,.palco-texto p,.palco-texto h1");
-            foco = sobre ? -1 : maisPerto(e);
-            tela.style.cursor = foco >= 0 ? "pointer" : "";
-            caixa.style.cursor = foco >= 0 ? "pointer" : "";
-            dica.hidden = foco < 0;
-            if (foco < 0) return;
-            const r = itens[foco], texto = r.manchete || r.titulo;
-            const pequeno = document.createElement("small");
-            pequeno.textContent = NOMES[r.area] + (r.data ? " · " + data(r.data) : "");
-            dica.replaceChildren(texto.length > 130 ? texto.slice(0, 128).trimEnd() + "…" : texto, pequeno);
-            const x = e.clientX - c.left, y = e.clientY - c.top;
-            dica.style.transform = `translate(${Math.min(x + 16, c.width - 276)}px,${Math.max(8, y - 20 - dica.offsetHeight)}px)`;
+            const [x, y] = onde(e); miraAlvo = [x / tela.clientWidth * 2 - 1, y / tela.clientHeight * 2 - 1];
+            if (livre(e)) dedo = [x, y]; else apontar(0); acordar();
         }, {passive:true});
-        caixa.addEventListener("pointerleave", () => { dica.hidden = true; foco = -1; miraAlvo = [0, 0]; });
-        caixa.addEventListener("click", e => {
-            if (e.target.closest("button,a,input,dialog") || andou > 6 || foco < 0) return;
-            aoEscolher(itens[foco]);
+        alvo.addEventListener("pointerleave", () => { if (alvo !== caixa) return; dedo = null; apontar(0); miraAlvo = [0, 0]; acordar(); });
+        alvo.addEventListener("click", e => {
+            if (alvo !== caixa || !livre(e) || andou > 6) return;
+            const [x, y] = onde(e), toque = e.pointerType === "touch" || matchMedia("(hover: none)").matches, antes = atual; dedo = [x, y]; procurar(); acordar();
+            if (atual?.acao && (!toque || atual === antes)) atual.acao();      // no toque, o primeiro toque lê e o segundo abre
         });
     }
 
-    function iniciar(opcoes) {
-        tela = document.createElement("canvas");
-        tela.setAttribute("aria-hidden", "true");
-        rotulos = document.createElement("div");
-        rotulos.className = "campo-rotulos";
-        dica = document.createElement("p");
-        dica.className = "campo-dica"; dica.hidden = true;
-        aoEscolher = opcoes.aoEscolher; aoAgrupar = opcoes.aoAgrupar;
-        try {
-            gl = tela.getContext("webgl", {alpha:true, antialias:true, premultipliedAlpha:true});
-            if (!gl) return false;
-            prog = programa(VS, FS); progLinha = programa(VL, FL);
-        } catch { gl = null; return false; }
-        for (const n of ["a", "b", "k", "linha"]) bufs[n] = gl.createBuffer();
-        observador = new IntersectionObserver(([e]) => { visivel = e.isIntersecting; acordar(); });
-        new ResizeObserver(() => { if (reduzir.matches) requestAnimationFrame(pintar); else acordar(); }).observe(tela);
-        document.addEventListener("visibilitychange", acordar);
-        document.addEventListener("radar:tema", () => { lerCores(); acordar(); });
-        reduzir.addEventListener?.("change", acordar);
-        tela.addEventListener("webglcontextlost", e => { e.preventDefault(); gl = null; ligado = false; tela.hidden = rotulos.hidden = true; });
-        lerCores();
-        return true;
+    /* ---------- estado ---------- */
+    function escreverRotulos() {
+        etiquetas = (cena.rotulos || []).map(r => {
+            const el = document.createElement(r.acao ? "button" : "p"), s = document.createElement("span"); s.append(r.nome);
+            if (r.acao) { el.type = "button"; el.addEventListener("click", r.acao); if (r.chave) el.setAttribute("aria-pressed", String(selecao === r.chave)); }
+            if (r.n !== undefined) { const b = document.createElement("b"); b.textContent = typeof r.n === "number" ? r.n.toLocaleString("pt-BR") : r.n; s.append(b); el.toggleAttribute("data-vazio", !r.n); }
+            if (r.cor) { const i = document.createElement("i"); i.style.background = r.cor; s.prepend(i); }
+            el.className = "campo-rotulo" + (r.miudo ? " miudo" : "") + (r.lado ? " lado" : "") + (r.esquerda ? " esquerda" : "") + (r.acima ? " acima" : ""); el.append(s); return {...r, el};
+        });
+        etiquetas.sort((a, b) => Number(Boolean(b.n)) - Number(Boolean(a.n)) || Number(Boolean(a.miudo)) - Number(Boolean(b.miudo)));      // quando falta espaço, sai primeiro o que está vazio
+        rotulos.replaceChildren(...etiquetas.map(e => e.el), ...marcas.map(m => m.el));
+        for (const e of etiquetas) { const c = e.el.firstChild.getBoundingClientRect(); e.largo = c.width || 60; e.alto = c.height || 18; }
+        legenda.replaceChildren(...(cena.legenda || []).map(([texto, cor]) => { const s = document.createElement("span"); if (cor) { const i = document.createElement("i"); i.style.background = cor; s.append(i); } s.append(texto); return s; }));
+        legenda.hidden = !cena.legenda?.length; alternativo.textContent = cena.resumo || "";
     }
 
-    let ouvintes = new WeakSet();
+    let pedido = null;
+    function mostrar(novo) {
+        const {forma:nova = forma, acesos, marcadores = [], grupo = "", contexto = {}} = pedido = {...novo, forma:novo.forma || forma};
+        if (!gl || !dados) return;
+        const mudou = nova !== forma || !cena; forma = nova; selecao = grupo;
+        const c = Modelos[forma]({dados, acesos, destacados, marcadores, cores:cores.nomes, selecao, agrupar:aoAgrupar, escolher:aoEscolher, ...contexto});
+        c.id = forma; marcas = marcadores.map(m => ({el:m.el, peca:"marca:" + m.id}));
+        if (mudou) { giro = 0; inercia = 0; }
+        trocarCena(c, mudou); escreverRotulos(); foco = 0; atual = null; if (dica) dica.hidden = true;
+        medida = ""; acordar();
+    }
+
+    function lerCores() {
+        const vinho = caixa?.dataset.tom === "vinho", s = getComputedStyle(vinho ? caixa : document.documentElement), hex = n => { const v = s.getPropertyValue(n).trim().slice(1); return [0, 2, 4].map(i => parseInt(v.slice(i, i + 2), 16) / 255); }, escuro = vinho || document.documentElement.dataset.theme !== "light";
+        const E = n => hex("--esfera-" + n), nomes = {legislativo:E("legislativo"), executivo:E("executivo"), judiciario:E("judiciario"), carf:E("carf"), quente:hex("--campo-quente"), papel:escuro ? [.76, .735, .71] : [.95, .94, .95], marfim:escuro ? [.9, .87, .84] : [.93, .91, .93], apagado:escuro ? [.235, .205, .25] : [.80, .78, .83], suave:escuro ? [.40, .35, .41] : [.66, .62, .69], piso:escuro ? [.17, .145, .18] : [.88, .865, .90]};
+        nomes.fundo = n => nomes.apagado.map((x, i) => x + (nomes[n][i] - x) * (escuro ? .2 : .3)); nomes.css = n => s.getPropertyValue(n).trim();
+        cores = {quente:nomes.quente, linha:hex("--campo-linha"), escuro, nomes, ceu:escuro ? [.30, .26, .31] : [.98, .97, 1], piso:escuro ? [.085, .058, .078] : [.70, .66, .70]};
+        if (vinho) { cores.ceu = [.52, .30, .35]; cores.piso = [.15, .035, .065]; Object.assign(nomes, {apagado:[.47, .20, .29], suave:[.66, .42, .48], marfim:[1, .95, .93], piso:[.36, .13, .20]}); }
+    }
+
+    function iniciar(opcoes) {
+        const criar = (tag, classe) => { const e = document.createElement(tag); if (classe) e.className = classe; return e; };
+        tela = criar("canvas"); tela.setAttribute("aria-hidden", "true"); rotulos = criar("div", "campo-rotulos"); legenda = criar("p", "campo-legenda"); dica = criar("p", "campo-dica"); dica.hidden = true; alternativo = criar("p", "campo-resumo");
+        aoEscolher = opcoes.aoEscolher; aoAgrupar = opcoes.aoAgrupar;
+        try { gl = tela.getContext("webgl2", {alpha:true, antialias:true, premultipliedAlpha:true, powerPreference:"high-performance"}); if (!gl) return false; preparar(); } catch (erro) { console.warn("Modelo 3D indisponível:", erro.message); gl = null; return false; }
+        observador = new IntersectionObserver(l => { visivel = l.at(-1).isIntersecting; acordar(); });
+        new ResizeObserver(() => { medida = ""; acordar(); }).observe(tela);
+        document.addEventListener("visibilitychange", acordar); document.addEventListener("radar:tema", () => { lerCores(); if (pedido && ligado) mostrar(pedido); }); reduzir.addEventListener?.("change", acordar);
+        tela.addEventListener("webglcontextlost", e => { e.preventDefault(); gl = null; ligado = false; tela.hidden = rotulos.hidden = legenda.hidden = true; });
+        lerCores(); return true;
+    }
+
     function morar(novaCaixa, novaRegiao) {
         if (!gl) return;
-        regiao = novaRegiao; medida = [];
+        regiao = novaRegiao; medida = "";
         if (caixa === novaCaixa && ligado) return;
-        distReal = 0;
-        caixa = novaCaixa; ligado = true;
-        caixa.append(tela, rotulos, dica);
-        if (!ouvintes.has(caixa)) { ouvintes.add(caixa); ouvirCursor(); }
-        observador.disconnect(); observador.observe(tela);
-        acordar();
+        enquadre = null; caixa = novaCaixa; ligado = true; lerCores(); caixa.append(tela, rotulos, legenda, dica, alternativo);
+        if (!ouvintes.has(caixa)) { ouvintes.add(caixa); ouvirCursor(caixa); }
+        observador.disconnect(); observador.observe(tela); acordar();
     }
 
-    return {iniciar, carregar, mostrar, morar, sair() { ligado = false; tela?.remove(); rotulos?.remove(); dica?.remove(); },
-        foto() { pintar(performance.now()); return gl ? tela.toDataURL("image/png") : ""; },
-        get forma() { return arranjo; }, get temImagem() { return Boolean(gl && N); }};
-})();
+    return {iniciar, mostrar, morar, carregar(edicao, mapa) { dados = edicao; destacados = mapa; cena = null; pecas = new Map(); lista = []; }, 
+        sair() { ligado = false; for (const e of [tela, rotulos, legenda, dica, alternativo]) e?.remove(); },
+        foto() { if (!gl || !cena) return ""; pintar(performance.now() + 5000); return tela.toDataURL("image/png"); },
+        get forma() { return forma; }, get temImagem() { return Boolean(gl && cena); }};
+};
+const Campo = criarCampo();             // capa e cabeçalho das páginas
+const CampoInterno = criarCampo();      // blocos no meio da página: horizonte da capa e placar de teses
 
 </script>
 <script>
@@ -9357,14 +9703,20 @@ const Palco = (() => {
         setTimeout(() => { if (Number(el.dataset.n) === n) el.textContent = inteiro.format(n); }, 1100);
     }
 
-    function agrupar(grupo) {      // tocar no nome de uma esfera ou de um tema isola só aquele grupo
+    function agrupar(grupo) {      // tocar num bloco, numa esfera ou num tema isola só aquele grupo e abre o caminho para a lista
         pararAbertura();
-        const p = passos.find(x => x.id === passo);
-        const noPalco = paginaAtual === "visao-geral";
-        if (!grupo) { if (noPalco) irPara(passo); return; }
-        if (!noPalco) return;
-        obter("funil-legenda").textContent = grupo.nome + ": " + inteiro.format(grupo.ids.size) + " de " + inteiro.format(p.n || 0) + " neste recorte. Toque de novo para voltar.";
-        Campo.mostrar({acesos:grupo.ids, grupo:true, marcadores:marcadores().filter(m => grupo.ids.has(m.id))});
+        const p = passos.find(x => x.id === passo), legenda = obter("funil-legenda");
+        if (paginaAtual !== "visao-geral") {
+            if (grupo?.area) location.hash = destino(grupo.area, grupo.dia ? {de:grupo.dia, ate:grupo.dia} : {});
+            return;
+        }
+        if (!grupo) { irPara(passo); return; }
+        const n = p.acesos ? [...grupo.ids].filter(id => p.acesos.has(id)).length : grupo.ids.size, voltar = no("button", "Limpar", "btn-texto");
+        voltar.type = "button"; voltar.addEventListener("click", () => irPara(passo));
+        const params = {...(grupo.dia ? {de:grupo.dia, ate:grupo.dia} : {}), ...(grupo.tema ? {busca:"1", tema:grupo.tema} : {})};
+        legenda.replaceChildren(no("strong", grupo.nome), ": " + inteiro.format(grupo.ids.size) + (grupo.ids.size === 1 ? " registro" : " registros") + (p.acesos && n !== grupo.ids.size ? ", " + inteiro.format(n) + " em “" + p.nome.toLowerCase() + "”" : "") + ". ",
+            link("Ver a lista", destino(grupo.area || "visao-geral", params)), " ", voltar);
+        Campo.mostrar({acesos:grupo.ids, grupo:grupo.nome, marcadores:marcadores().filter(m => grupo.ids.has(m.id))});
     }
 
     let buscando = false;
@@ -9575,7 +9927,9 @@ const Palco = (() => {
             b.addEventListener("click", () => ano(i));
             anos.append(b);
         });
-        linha.replaceChildren(svg, anos);
+        linha.replaceChildren(svg, anos, ...linha.querySelectorAll(":scope > :is(canvas,.campo-rotulos,.campo-dica,.campo-legenda,.campo-resumo)"));
+        linha.dataset.tom = "vinho";
+        aguardarPista();
         obter("horizonte-nota").textContent = r.icms_iss.titulo + ". " + r.icms_iss.nota;
         controle.oninput = () => ano(Number(controle.value));
         const proximo = r.marcos.find(m => m.data > hojeDaReforma());
@@ -9598,10 +9952,31 @@ const Palco = (() => {
             li.append(no("span", periodoDoMarco(m), "meta"), link(m.titulo, destino("reforma", {marco:m.id})));
             lista.append(li);
         }
+        mostrarPista();
         const faltam = diasEntre(hojeDaReforma(), fase?.inicio.slice(0, 4) === a ? fase.inicio : a + "-01-01");
         texto.replaceChildren(no("h3", fase?.nome || a), no("p", fase?.texto || ""), ...(lista.childElementCount ? [lista] : []),
             ...(faltam > 0 ? [no("p", faltam === 1 ? "Começa amanhã." : "Começa em " + inteiro.format(faltam) + " dias.", "horizonte-falta")] : []));
         for (const e of [anoEl, texto]) { e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; }
+    }
+
+    /* ---------- modelos no meio da página: um segundo motor, criado só quando o bloco se aproxima ---------- */
+    let internoIniciado = null, edicaoInterna = null;
+    function interno(caixa, regiao, estado) {
+        if (internoIniciado === null) internoIniciado = CampoInterno.iniciar({aoEscolher:() => {}, aoAgrupar:() => {}});
+        caixa.classList.toggle("com-interno", internoIniciado);
+        if (!internoIniciado) return false;
+        if (edicaoInterna !== edicao) { edicaoInterna = edicao; CampoInterno.carregar(edicao, new Map()); }
+        CampoInterno.morar(caixa, regiao); CampoInterno.mostrar(estado);
+        return true;
+    }
+    const regiaoDaPista = (l, a) => [0, 6, l, a - 40];
+    let pistaPerto = false;
+    const vigiaDaPista = "IntersectionObserver" in window ? new IntersectionObserver(l => { pistaPerto = l.at(-1).isIntersecting; mostrarPista(); }, {rootMargin:"500px 0px"}) : null;
+    function aguardarPista() { vigiaDaPista?.disconnect(); vigiaDaPista?.observe(obter("horizonte-linha")); }
+    function mostrarPista() {
+        const linha = obter("horizonte-linha"), l = linha.clientWidth, a = linha.clientHeight;
+        if (!pistaPerto || !l || document.body.classList.contains("sem-campo")) return;
+        interno(linha, regiaoDaPista, {forma:"pista", contexto:{ativo:anoAtual, razao:l / (a - 40), aoAno:ano}});
     }
 
     /* ---------- estados ---------- */
@@ -9621,15 +9996,22 @@ const Palco = (() => {
     }
 
     /* ---------- o campo acompanha a tela ---------- */
-    let idsDaAgenda = new Set();
-    const DAS_TELAS = {executivo:["radar", r => r.area === "executivo"], legislativo:["radar", r => r.area === "legislativo"],
-        judiciario:["radar", r => r.area === "judiciario"], carf:["radar", r => r.area === "carf"],
-        calendario:["dias", r => idsDaAgenda.has(r.id)], acompanhando:["radar", r => Object.hasOwn(pautaLocal.seguidos, identidadeSeguida(r))], reforma:["temas", r => r.temas?.includes("Reforma tributária")]};
+    const doFiltro = area => () => ({acesos:new Set(registrosDoFiltro(area, rota().params).map(r => r.id))});
+    const DAS_TELAS = {
+        legislativo:["plenario", doFiltro("legislativo")], executivo:["pilhas", doFiltro("executivo")], judiciario:["portico", doFiltro("judiciario")], carf:["arquivo", doFiltro("carf")],
+        calendario:["calendario", () => ({contexto:{hoje:hojeDaReforma(), eventos:eventosDoCalendario().filter(r => r.data)}})],
+        reforma:["escada", () => ({contexto:{hoje:hojeDaReforma()}})], teses:["balanca", () => ({})],
+        acompanhando:["radar", () => ({acesos:new Set(edicao.registros.filter(r => Object.hasOwn(pautaLocal.seguidos, identidadeSeguida(r))).map(r => r.id)), contexto:{quieto:true}})],
+        "para-mim":["radar", () => ({acesos:perfis().length ? daLente() : null, contexto:{quieto:true}})],
+        fontes:["coletas", () => {
+            const conta = new Map(); for (const r of edicao.registros) conta.set(r.fonte, (conta.get(r.fonte) || 0) + 1);
+            return {contexto:{fontes:Object.entries(edicao.fontes).filter(([id]) => fontes[id]).map(([id, f]) => ({id, nome:fontes[id][0], curto:fontes[id][0].length < 22 ? fontes[id][0].replace(" · ", " ") : fontes[id][0].split(" · ")[0], estado:f.estado, texto:estados[f.estado] || f.estado, n:conta.get(id) || 0})).sort((a, b) => b.n - a.n)}};
+        }]};
     function regiaoDoPalco(l, a) {      // o campo ocupa o espaço livre: à direita do texto e acima do funil
-        if (estreito.matches) return [6, 0, l - 12, a];
+        if (estreito.matches) return [14, 26, l - 28, a - 62];
         const c = obter("palco-tela").getBoundingClientRect(), t = document.querySelector(".palco-texto").getBoundingClientRect(), f = obter("funil").getBoundingClientRect();
         const x = t.right - c.left + 26;
-        return [x, 56, l - x - 34, f.top - c.top - 74];
+        return [x + 20, 70, l - x - 84, f.top - c.top - 130];
     }
     function posicionar() {
         if (!comCampo) return;
@@ -9640,16 +10022,15 @@ const Palco = (() => {
             return;
         }
         const regra = DAS_TELAS[pagina?.id], topo = pagina?.querySelector(".com-campo");
-        if (!regra || !topo || estreito.matches && regra[0] !== "radar") { Campo.sair(); return; }
-        if (pagina.id === "calendario") idsDaAgenda = new Set(eventosDoCalendario().map(r => r.registro || r.id));
+        if (!regra || !topo) { Campo.sair(); return; }
         pararAbertura(); if (passo === "todos") passo = "destaques";
         Campo.morar(topo, (l, a) => {
-            if (estreito.matches) return [l * .34, 0, l * .9, a * .8];
+            if (estreito.matches) return [16, a - 258, l - 32, 180];      // no celular o modelo fica abaixo do texto, inteiro
             const faixa = document.createRange(); faixa.selectNodeContents(topo.querySelector("h1"));      // começa onde o título termina
-            const x = Math.max(l * .45, faixa.getBoundingClientRect().right - topo.getBoundingClientRect().left + 30);
-            return [x, -a * .06, l - x + (regra[0] === "dias" ? -110 : l * .03), a * 1.12];
+            const x = Math.max(l * .44, faixa.getBoundingClientRect().right - topo.getBoundingClientRect().left + 34), fim = Math.max(28, (l - 1440) / 2 + 40);
+            return [x, 34, l - x - fim, a - 98];
         });
-        Campo.mostrar({forma:regra[0], acesos:new Set(edicao.registros.filter(regra[1]).map(r => r.id))});
+        Campo.mostrar({forma:regra[0], ...regra[1]()});
     }
 
     /* ---------- edição antiga ---------- */
@@ -9719,10 +10100,12 @@ const Palco = (() => {
     obter("seg-uf").addEventListener("click", e => { const b = e.target.closest("button"); if (b) escolherEstado(b.dataset.uf); });
     window.addEventListener("hashchange", () => setTimeout(() => { if (paginaAtual !== "visao-geral") posicionar(); }));
     document.addEventListener("radar:carteira", () => { if (["acompanhando", "calendario"].includes(paginaAtual)) posicionar(); });
+    document.addEventListener("radar:lente", () => { if (paginaAtual === "para-mim") posicionar(); });
+    let larguraDaPista = 0; addEventListener("resize", () => { const l = obter("horizonte-linha").clientWidth; if (l && l !== larguraDaPista) { larguraDaPista = l; mostrarPista(); } });
     estreito.addEventListener?.("change", () => { if (destaques.length) { abrirDestaque(aberto); posicionar(); } });
     montarDialogoDaLente();
     if (document.querySelector("#destaques .cartao-curado")) montar(); else { prepararEstados(); }
-    return {acenderBusca, linhaDaReforma, daLente, perfis, nomes, perfisPorRegistro, get destaques() { return destaques; }};
+    return {interno, acenderBusca, linhaDaReforma, daLente, perfis, nomes, perfisPorRegistro, get destaques() { return destaques; }};
 })();
 
 </script>
