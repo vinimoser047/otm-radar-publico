@@ -7925,6 +7925,14 @@ const TributosNCM = (() => {
     const porcento = v => typeof v === "number" ? v.toLocaleString("pt-BR") + "%" : v === "NT" ? "Não tributado" : "Confira na Camex";
     const curto = t => t.length > 90 ? t.slice(0, 88).replace(/[\s,;:(]+\S*$/, "") + "…" : t;
     const comeca = (lista, c) => lista.split(/[,;]/).some(x => x && c.startsWith(x));
+    // Decreto 12.549/2025: a alíquota-base (Anexo I) não tem prazo; os ajustes das NC (87-13) a (87-15) valem até 31/12/2026
+    function notaDoVeiculo(c) {
+        const passeio = c.startsWith("8703") && c !== "87031000" && c !== "87039000", carga = /^8704(31|5100)/.test(c), carga2 = /^8704(21|4100|6000)/.test(c);
+        if (!passeio && !carga && !carga2) return null;
+        const quais = carga2 ? "alíquota geral; nos Ex de caminhonetes, picapes e furgões, 3,9%" : "alíquota-base";
+        const prazo = hojeDaReforma() <= "2026-12-31" ? ", com ajuste por eficiência e potência até 31/12/2026" : ". O ajuste por eficiência e potência e o IPI zero do Carro Sustentável valeram até 31/12/2026";
+        return quais + prazo + (c.startsWith("870323") ? ". A TIPI mantém 9,78% no Ex 01, de 1.500 a 2.000 cm³" : "");
+    }
     function tributacao(d, c) {
         const l = d.codigos.get(c);
         if (!l) return null;
@@ -7933,7 +7941,7 @@ const TributosNCM = (() => {
         const segmentos = [...new Set(cest.filter(x => x[1] !== 28).map(x => d.s[x[1]]).filter(Boolean))];
         return {nome:[4, 5, 6, 7].map(n => d.p[c.slice(0, n)]).filter(Boolean).concat(nome).map(curto).filter((x, i, l) => x !== l[i - 1]).join(" › "), linhas:[
             ["Imposto de Importação", porcento(ii), [ii !== tec && ii != null && "tarifa comum do Mercosul: " + porcento(tec), quota && "há quota ou Ex para este código"].filter(Boolean).join("; ")],
-            ["IPI", porcento(ipi), c.startsWith("8703") && c !== "87031000" ? ("alíquota-base, com ajuste por eficiência e potência até 31/12/2026" + (c.startsWith("870323") ? ". A TIPI mantém 9,78% no Ex 01, de 1.500 a 2.000 cm³" : "")) : !mantido ? "" : mantido[0] != null ? "na lista preliminar de IPI mantido depois de março de 2027" : "só o Ex 01 está na lista preliminar de IPI mantido"],
+            ["IPI", porcento(ipi), notaDoVeiculo(c) ?? (!mantido ? "" : mantido[0] != null ? "na lista preliminar de IPI mantido depois de março de 2027" : "só o Ex 01 está na lista preliminar de IPI mantido")],
             ["PIS e Cofins", mono ? "Monofásico" : "Regra geral", mono ? mono[0] + ". " + mono[3] : ""],
             ["IBS e CBS", anexo ? (ISENTOS.has(anexo) ? "Possível alíquota zero" : "Possível redução de 60%") : "Sem redução localizada", anexo ? "Anexo " + ROMANOS[anexo] + " da LC 214/2025" : ""],
             ["Substituição tributária", segmentos.length ? "Pode ter, conforme o estado" : "Sem CEST localizado", segmentos.join("; ")],
@@ -7953,7 +7961,7 @@ const TributosNCM = (() => {
         const fontes = no("p", "Fontes: ", "meta"), itens = [["Camex", "https://www.gov.br/mdic/pt-br/assuntos/camex/se-camex/strat/tarifas/vigentes"], ["TIPI", "https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/legislacao/documentos-e-arquivos"],
             ["Confaz", "https://www.confaz.fazenda.gov.br/legislacao/convenios/2018/CV142_18"], ["LC 214/2025", "https://planalto.gov.br/ccivil_03/Leis/LCP/Lcp214.htm"]];
         itens.forEach(([nome, url], i) => { const a = link(nome, url); a.target = "_blank"; a.rel = "noopener noreferrer"; if (i) fontes.append(", "); fontes.append(a); });
-        fontes.append(". Tabelas conferidas em 27/12/2026. A redução e a substituição dependem também da descrição do produto.");
+        fontes.append(". IPI conferido em 29/12/2026; Imposto de Importação, pela tabela da Camex de 10/12/2026. A redução e a substituição dependem também da descrição do produto.");
         corpo.replaceChildren(no("p", t.nome, "pr-caminho"), dl, fontes);
     }
     // na lista de produtos: abre a ficha dentro da linha
