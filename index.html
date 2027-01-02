@@ -502,6 +502,7 @@ a.trilho-marco:hover{color:var(--ac);text-decoration:underline}
 #lista-arquivo article{display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 24px;margin:0;padding:18px 0;border-top:1px solid var(--line)}
 #lista-arquivo article h2{font-size:16px}
 #lista-arquivo article h2 a{color:var(--ink)}
+#lista-arquivo article p{margin:4px 0 0;color:var(--ink2);font-size:13px}
 #lista-arquivo article ul{margin:0;padding:0;list-style:none;color:var(--ink2);font-size:14px}
 #lista-acompanhando article+article{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
 #form-alertas{overflow:visible;gap:10px 20px}
@@ -4926,7 +4927,10 @@ async function renderizarArquivo() {
             abrir.target = "_top";
             const titulo = no("h2");
             titulo.append(abrir);
-            item.append(titulo);
+            const identificacao = no("div");
+            identificacao.append(titulo);
+            if (e.coletada_em) identificacao.append(no("p", "Período refeito nas fontes oficiais em " + data(e.coletada_em.slice(0, 10)) + "."));
+            item.append(identificacao);
             if (e.destaques.length) {
                 const destaques = no("ul");
                 destaques.append(...e.destaques.map(t => no("li", t)));
@@ -5031,6 +5035,9 @@ async function carregarEdicao() {
             });
         }
         edicaoReal = {...dados, ...manifesto, calendario, leiturasCarf, indiceCarf, carfHistorico};
+        // edição antiga refeita depois: os atos são da época, mas a situação dos processos não
+        if (manifesto.coletada_em) obter("aviso-edicao").textContent = "Período refeito nas fontes oficiais em " +
+            data(manifesto.coletada_em.slice(0, 10)) + ". A situação dos processos é a desse dia, não a da época.";
         aplicarModo(false);
         if (dados.integra && /^https?:$/.test(location.protocol)) carregarIntegra(dados.integra);
     } catch (erro) {
@@ -5104,7 +5111,8 @@ function aplicarModo(ativo) {
     obter("aviso-demo").hidden = !ativo;
     obter("aviso-edicao").hidden = ativo || !obter("aviso-edicao").textContent;
     obter("edicao").textContent = ativo ? "Edição fictícia · " + data(edicao.data) : edicao.data
-        ? (dataArquivada ? "Edição arquivada de " : "Edição de ") + instante(edicao.execucao) + " (Brasília)"
+        ? edicao.coletada_em ? "Edição de " + data(edicao.janela.inicio) + " a " + data(edicao.janela.fim)
+        : (dataArquivada ? "Edição arquivada de " : "Edição de ") + instante(edicao.execucao) + " (Brasília)"
         : "Sem edição conectada";
     const seletor = filtroSensibilidade.elements.perfil;
     seletor.replaceChildren(new Option("Selecione uma configuração", ""),
